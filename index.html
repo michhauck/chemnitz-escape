@@ -31,6 +31,7 @@ input[type=number]{width:96px}
 label{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:8px auto;max-width:460px}
+.adj{display:flex;align-items:center;gap:5px;padding:6px 0;border-bottom:1px dashed var(--line)}.adj input{flex:1;min-width:0}.adj .pm{min-width:40px;min-height:40px;padding:0;font-size:22px}.adj>span:last-child{min-width:56px;text-align:right}.adj>span:first-child{min-width:44px}
 .cell{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.15;text-align:center;border:1px solid transparent}
 .in{background:#e7dcc4}.gate{background:var(--ink);color:#f4ecdc;font-weight:700}
 .wall{background:#fff;border-color:#8a7a62;cursor:pointer}.wall.sel{outline:3px solid var(--acc)}
@@ -164,7 +165,11 @@ const wallCost=wall=>WALL.reduce((t,x)=>{const v=wall[x.k]||{h:0,d:0};return t+1
 // ---------- Ablauf ----------
 let cleanup=[];const clean=()=>{cleanup.forEach(f=>{try{f()}catch(e){}});cleanup=[]};
 const every=(f,ms)=>{const id=setInterval(f,ms);cleanup.push(()=>clearInterval(id))};
-const material=()=>S.material!=null?S.material:Math.min(S.hacked,S.legs*CFG.carry.perLeg)*CFG.build.unit;
+const rawStones=()=>Math.min(S.hacked,S.legs*CFG.carry.perLeg);
+const stoneScale=()=>4/Math.max(1,S.players);
+const scaledStones=()=>Math.round(rawStones()*stoneScale());
+const material=()=>S.material!=null?S.material:scaledStones()*CFG.build.unit;
+const scaleNote=()=>{const n=Math.max(1,S.players),a=rawStones(),b=scaledStones();if(n<4)return `Durch die Mithilfe anderer Bürger konnten insgesamt ${b} Steine beschafft werden (ihr selbst: ${a}).`;if(n>4)return `Ein Teil eurer ${a} Steine wurde für andere Bauten der Stadt gebraucht. Für die Mauer bleiben ${b} Steine.`;return `Für die Mauer stehen ${b} Steine bereit.`};
 const PAGES=[['home','Start'],['quarry','4 Steine'],['wall','4 Mauer'],['defend','5 Angriff'],['fire','6 Eimer'],['sensors','Sensoren'],['settings','Einstellungen']];
 let page='home';
 function go(p){clean();page=p;$('#nav').innerHTML=PAGES.map(([k,t])=>`<button data-go="${k}" class="${k===p?'on':''}">${t}</button>`).join('');R[p]();scrollTo(0,0)}
@@ -181,7 +186,7 @@ R.home=()=>{$('#app').innerHTML=`<h1>Testversion Kapitel 4–6</h1>
 <label>Simulationsmodus (Knöpfe statt GPS und Bewegung, für Tests am Schreibtisch) <input type="checkbox" id="sim" ${S.sim?'checked':''} style="width:28px"></label></div>
 <div class="card"><h2>2. Ergebnisse bisher</h2><table>
 <tr><td>Steine gehauen</td><td>${S.hacked}</td></tr><tr><td>Strecken transportiert</td><td>${S.legs} (= ${S.legs*CFG.carry.perLeg} Steine)</td></tr>
-<tr><td>Baumaterial</td><td>${Math.round(material())} Einheiten</td></tr><tr><td>Mauerpunkte</td><td>${S.points??'–'}</td></tr>
+<tr><td>Baumaterial</td><td>${Math.round(material())} Einheiten</td></tr><tr><td>Mauerpunkte</td><td>${S.points!=null?(+S.points).toFixed(2):'–'}</td></tr>
 <tr><td>Erhaltene Stadt (Kap. 5)</td><td>${S.defPct!=null?S.defPct+' %':'–'}</td></tr><tr><td>Gerettet vor dem Brand (Kap. 6)</td><td>${S.firePct!=null?S.firePct+' %':'–'}</td></tr></table>
 <button class="b s" id="reset" style="margin-top:10px">Spielstand zurücksetzen</button></div>
 <p class="mut">Die Seite muss über HTTPS geöffnet werden, sonst gibt der Browser Bewegungssensoren und GPS nicht frei. Bildschirm während der Aufgaben anlassen.</p>`;
@@ -198,7 +203,7 @@ R.quarry=()=>{const n=S.players,total=n*2,t=S.turn;
  $('#app').innerHTML=`<h1>Kapitel 4: Steine beschaffen</h1>
 <p>Jeder Spieler ist zweimal dran und wählt jedes Mal: hauen oder transportieren. Gebaut wird nur, was gehauen <b>und</b> transportiert wurde.</p>
 <div class="card"><div class="row"><div><div class="mut">Gehauen</div><div class="mid">${S.hacked}</div></div><div style="margin-left:24px"><div class="mut">Transportiert</div><div class="mid">${S.legs*CFG.carry.perLeg}</div></div><div style="margin-left:24px"><div class="mut">Gebaut</div><div class="mid">${Math.min(S.hacked,S.legs*CFG.carry.perLeg)}</div></div></div>
-<p class="mut">Baumaterial für die Mauer: ${Math.round(material())} Einheiten${S.material!=null?' (von Hand gesetzt)':''}</p></div>
+${t>=total&&S.material==null?`<p class="ok">${scaleNote()}</p>`:''}<p class="mut">Baumaterial für die Mauer: ${Math.round(material())} Einheiten${S.material!=null?' (von Hand gesetzt)':' (auf 4 Spieler umgerechnet)'}</p></div>
 ${t<total?`<div class="card"><h2>Spieler ${Math.floor(t/2)+1}, Durchgang ${t%2+1} von 2</h2><div class="row"><button class="b" id="h">Steine hauen</button><button class="b" id="c">Steine transportieren</button></div></div>`
  :`<div class="card"><p class="ok">Alle Durchgänge sind gespielt.</p><button class="b" data-go="wall">Weiter zur Mauerplanung</button></div>`}
 <div class="card"><h2>Verlauf</h2><div class="log">${S.turnLog.map(esc).join('\n')||'–'}</div>
@@ -225,24 +230,24 @@ function hackRun(){clean();const c=CFG.hack,tr=SwingTracker();let stones=0,end=0
   box.innerHTML=`<p class="ok">Fertig: ${stones} Steine gehauen.</p><button class="b" data-go="quarry">Zurück zum Steinbruch</button>`}
 }
 function carryRun(){clean();const c=CFG.carry;let o=null,legs=0,st='load',squats=0,dropped=false,end=0,cur=null,msg='';wake();
- $('#app').innerHTML=`<h1>Steine transportieren</h1><p>Am Start ${c.squats} Kniebeugen machen (Stein aufladen), dann das Handy flach auf beiden Händen tragen, mindestens ${c.away} m weit und zurück. Kippt oder ruckelt das Handy zu stark, fällt der Stein. ${c.dur} Sekunden.</p>
+ $('#app').innerHTML=`<h1>Steine transportieren</h1><p>Am Start ${c.squats} Kniebeugen machen (Stein aufladen), dann das Handy flach auf beiden Händen mindestens ${c.away} m weit tragen. Dort ist der Stein abgeliefert. Kippt oder ruckelt das Handy auf dem Hinweg zu stark, fällt der Stein. Auf dem Rückweg dürft ihr rennen, um den nächsten Stein zu holen. ${c.dur} Sekunden.</p>
 <div class="card" id="box"><button class="b" id="go">Startpunkt bestimmen und los</button></div>`;
  const box=$('#box');
- const draw=()=>{const left=Math.max(0,(end-performance.now())/1000);const T={load:`Aufladen: Kniebeugen ${squats} / ${c.squats}`,out:dropped?'Stein gefallen! Zurück zum Start':'Tragen – weg vom Start',back:dropped?'Stein gefallen! Zurück zum Start':'Wendepunkt erreicht – zurück zum Start'}[st];
+ const draw=()=>{const left=Math.max(0,(end-performance.now())/1000);const T={load:`Aufladen: Kniebeugen ${squats} / ${c.squats}`,out:dropped?'Stein gefallen! Zurück zum Start':'Tragen – weg vom Start',back:dropped?'Stein gefallen! Zurück zum Start':'Abgeliefert! Zurückrennen und neuen Stein holen'}[st];
   box.innerHTML=`<div class="row"><div><div class="mut">Zeit</div><div class="big">${left.toFixed(0)}</div></div><div style="margin-left:30px"><div class="mut">Strecken</div><div class="big">${legs}</div></div></div>
   <p class="${dropped?'bad':'ok'}" style="font-size:20px">${T}</p><p>Entfernung zum Start: <b>${cur?cur.d.toFixed(0)+' m':'–'}</b> ${Geo.fix?'(GPS ±'+Math.round(Geo.fix.acc)+' m)':''}</p>
   <p class="mut">Neigung ${Sens.last?Sens.last.tilt.toFixed(0):'–'}° · Ruck ${Sens.last?Sens.last.lin.toFixed(1):'–'} m/s² ${msg}</p>${simRow([['sq','Kniebeuge (sim)'],['aw','Weg (sim)'],['bk','Zurück (sim)'],['dr','Stein fällt (sim)']])}`;
-  if(S.sim){$('#sq').onclick=()=>squat();$('#aw').onclick=()=>pos(c.away+5);$('#bk').onclick=()=>pos(2);$('#dr').onclick=()=>{if(st!=='load')dropped=true}}};
+  if(S.sim){$('#sq').onclick=()=>squat();$('#aw').onclick=()=>pos(c.away+5);$('#bk').onclick=()=>pos(2);$('#dr').onclick=()=>{if(st==='out')dropped=true}}};
  const squat=()=>{if(st==='load'){squats++;play([[700,.08]],'sine');if(squats>=c.squats){st='out';dropped=false;beep()}}};
  const pos=d=>{cur={d,b:0};step()};
- const step=()=>{if(!cur)return;if(st==='out'&&cur.d>=c.away){st='back';if(!dropped)play([[880,.15]],'sine')}
-  else if(st==='back'&&cur.d<=c.back){if(!dropped){legs++;splash()}st='load';squats=0;dropped=false}
+ const step=()=>{if(!cur)return;if(st==='out'&&cur.d>=c.away){if(!dropped){legs++;splash()}st='back'}
+  else if(st==='back'&&cur.d<=c.back){st='load';squats=0;dropped=false}
   else if(st==='out'&&dropped&&cur.d<=c.back){st='load';squats=0;dropped=false}};
  $('#go').onclick=async()=>{if(!S.sim){if(!Sens.on&&!(await Sens.ask()))return;if(!Geo.start())return;box.innerHTML='<p>Startpunkt wird bestimmt … still stehen (bis zu 30 s, bis das GPS genau genug ist).</p>';o=await origin(CFG.gps.avg);if(!o){box.innerHTML='<p class="bad">Kein GPS-Signal. Draußen erneut versuchen.</p>';return}}
   countdown(box,()=>{end=performance.now()+c.dur*1000;let ph=0,lastSq=0;
    if(!S.sim){cleanup.push(Geo.sub(f=>{if(f.acc>CFG.gps.maxAcc)return;cur=rel(o,f);step()}));
     cleanup.push(Sens.sub(d=>{if(st==='load'){if(ph===0&&d.vert<-c.squatAcc)ph=1;else if(ph===1&&d.vert>c.squatAcc&&d.t-lastSq>700){ph=0;lastSq=d.t;squat()}}
-     else if(!dropped&&(d.tilt>c.maxTilt||d.lin>c.drop)){dropped=true;msg=d.tilt>c.maxTilt?'(zu schräg)':'(zu starker Ruck)';vib(400);play([[150,.4]],'square')}}))}
+     else if(st==='out'&&!dropped&&(d.tilt>c.maxTilt||d.lin>c.drop)){dropped=true;msg=d.tilt>c.maxTilt?'(zu schräg)':'(zu starker Ruck)';vib(400);play([[150,.4]],'square')}}))}
    draw();every(()=>{draw();if(performance.now()>=end)finish()},300)})};
  function finish(){clean();S.legs+=legs;S.turnLog.push(`Spieler ${Math.floor(S.turn/2)+1}: transportiert ${legs} Strecken`);S.turn++;keep();vib(300);
   box.innerHTML=`<p class="ok">Fertig: ${legs} Strecken = ${legs*c.perLeg} Steine.</p><button class="b" data-go="quarry">Zurück zum Steinbruch</button>`}
@@ -257,19 +262,25 @@ R.wall=()=>{let sel=null;const budget=material();
    else g+=`<div class="cell in">${r===3&&c===3?'Markt':''}</div>`}
   const v=sel?(S.wall[sel]||{h:0,d:0}):null;
   $('#app').innerHTML=`<h1>Kapitel 4: Mauer planen</h1><p>Feld antippen, Höhe (m) und Dicke (m) einstellen. Kosten pro Feld: Höhe × Dicke × 10. Links liegt der Fluss (blau), oben rechts die Seite Richtung Meißen.</p>
-  <div class="card"><div class="row"><div><div class="mut">Verbraucht</div><div class="mid ${over?'bad':''}">${Math.round(cost)}</div></div><div style="margin-left:24px"><div class="mut">Verfügbar</div><div class="mid">${Math.round(budget)}</div></div></div>
+  <div class="card"><div class="row"><div><div class="mut">Verbraucht</div><div class="mid ${over?'bad':''}" id="cost">${Math.round(cost)}</div></div><div style="margin-left:24px"><div class="mut">Verfügbar</div><div class="mid">${Math.round(budget)}</div></div></div>
   <div class="grid">${g}</div>
   ${sel?`<div class="card"><b>Feld ${esc(sel)}</b>${RIVER.has(sel)?' · am Fluss':''}
-   <label>Höhe <input type="range" id="hh" min="0" max="12" step="0.1" value="${v.h}"><span>${(+v.h).toFixed(1)} m</span></label>
-   <label>Dicke <input type="range" id="dd" min="0" max="3" step="0.05" value="${v.d}"><span>${(+v.d).toFixed(2)} m</span></label>
+   <div class="adj"><span class="mut">Höhe</span><button class="b s pm" data-pm="hh" data-dir="-1">−</button><input type="range" id="hh" min="0" max="12" step="0.1" value="${v.h}"><button class="b s pm" data-pm="hh" data-dir="1">+</button><span id="hhv">${(+v.h).toFixed(1)} m</span></div>
+   <div class="adj"><span class="mut">Dicke</span><button class="b s pm" data-pm="dd" data-dir="-1">−</button><input type="range" id="dd" min="0" max="3" step="0.05" value="${v.d}"><button class="b s pm" data-pm="dd" data-dir="1">+</button><span id="ddv">${(+v.d).toFixed(2)} m</span></div>
    <button class="b s" id="all">Diese Werte für alle Mauerfelder</button></div>`:'<p class="mut">Tippe ein weißes Mauerfeld an.</p>'}
   <button class="b" id="eval" ${over?'disabled':''}>Mauer prüfen lassen</button></div>
-  <div class="card"><h2>Bisherige Versuche</h2><table>${S.attempts.map((a,i)=>`<tr><td>Versuch ${i+1}</td><td>${a.p} Punkte</td><td>${Math.round(a.c)} Steine</td><td><button class="b s" data-keep="${i}" style="min-height:36px">Behalten</button></td></tr>`).join('')||'<tr><td>–</td></tr>'}</table>
-  <p>Gewählt: <b>${S.points??'–'}</b> Mauerpunkte</p><button class="b s" id="clr">Versuche löschen</button></div>`;
+  <div class="card"><h2>Bisherige Versuche</h2><table>${S.attempts.map((a,i)=>`<tr><td>Versuch ${i+1}</td><td>${(+a.p).toFixed(2)} Punkte</td><td>${Math.round(a.c)} Steine</td><td><button class="b s" data-keep="${i}" style="min-height:36px">Behalten</button></td></tr>`).join('')||'<tr><td>–</td></tr>'}</table>
+  <p>Gewählt: <b>${S.points!=null?(+S.points).toFixed(2):'–'}</b> Mauerpunkte</p><button class="b s" id="clr">Versuche löschen</button></div>`;
   document.querySelectorAll('.wall').forEach(el=>el.onclick=()=>{sel=el.dataset.k;draw()});
-  if(sel){const upd=()=>{S.wall[sel]={h:+$('#hh').value,d:+$('#dd').value};keep();draw()};$('#hh').oninput=upd;$('#dd').oninput=upd;
+  if(sel){const live=()=>{const h=+$('#hh').value,d=+$('#dd').value;S.wall[sel]={h,d};keep();
+    $('#hhv').textContent=h.toFixed(1)+' m';$('#ddv').textContent=d.toFixed(2)+' m';
+    const cell=document.querySelector(`.wall[data-k="${sel}"]`);if(cell)cell.innerHTML=`<b>${h.toFixed(1)} m</b>${d.toFixed(2)} m`;
+    const co=wallCost(S.wall),ov=co>budget+1e-9;$('#cost').textContent=Math.round(co);$('#cost').classList.toggle('bad',ov);$('#eval').disabled=ov};
+   $('#hh').oninput=live;$('#dd').oninput=live;
+   document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const el=$('#'+b.dataset.pm),st=+el.step,v=Math.round((+el.value+(+b.dataset.dir)*st)/st)*st;
+    el.value=Math.max(+el.min,Math.min(+el.max,v)).toFixed(2);live()});
    $('#all').onclick=()=>{for(const x of WALL)S.wall[x.k]={...S.wall[sel]};keep();draw()}}
-  $('#eval').onclick=()=>{const p=Math.round(wallScore(S.wall));S.attempts.push({p,c:wallCost(S.wall),w:JSON.parse(JSON.stringify(S.wall))});keep();draw();toast('Der Baumeister schätzt: '+p+' Punkte')};
+  $('#eval').onclick=()=>{const p=Math.round(wallScore(S.wall)*100)/100;S.attempts.push({p,c:wallCost(S.wall),w:JSON.parse(JSON.stringify(S.wall))});keep();draw();toast('Der Baumeister schätzt: '+p.toFixed(2)+' Punkte')};
   document.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{const a=S.attempts[+b.dataset.keep];S.points=a.p;S.wall=JSON.parse(JSON.stringify(a.w));keep();draw()});
   $('#clr').onclick=()=>{S.attempts=[];keep();draw()}};
  draw()};
@@ -282,7 +293,7 @@ R.defend=()=>{const c=CFG.thr;
 ${['N','O','S','W'].map(k=>`<div class="row"><button class="b s" data-mel="${k}" style="min-width:220px">${MEL[k].name}</button><span class="mut">${MEL[k].desc}</span></div>`).join('')}</div>
 <div class="card"><h2>2. Steine werfen üben</h2><p>Handy fest in der Wurfhand, ausholen und kräftig nach vorne werfen, ohne loszulassen. Ein Wurf zählt ab ${c.minArc}° Armbewegung.</p>
 <button class="b s" id="pr">Üben starten</button><div id="prb"></div></div>
-<div class="card"><h2>3. Angriff</h2><label>Mauerpunkte aus Kapitel 4 <input type="number" id="mp" value="${S.points??20}"></label>
+<div class="card"><h2>3. Angriff</h2><label>Mauerpunkte aus Kapitel 4 <input type="number" id="mp" step="any" value="${S.points??20}"></label>
 <p class="mut">Startet am Turm (Startpunkt). ${CFG.def.rounds} Angriffe, jede Richtung mindestens einmal.</p><button class="b" id="go">Bereit – Angriff starten</button></div>
 ${S.defPct!=null?`<p>Letztes Ergebnis: <b>${S.defPct} %</b> der Stadt erhalten.</p>`:''}`;
  document.querySelectorAll('[data-mel]').forEach(b=>b.onclick=()=>play(MEL[b.dataset.mel].notes));
@@ -327,13 +338,13 @@ async function defRun(){clean();const c=CFG.def,ct=CFG.thr;wake();
  startRound();
  function finish(){clean();const T=(performance.now()-t0)/1000,p=T/c.target,m=Math.max(0,Math.min(40,S.points??20))/40;
   const dmg=.5*p*(1-.7*m);const pct=Math.max(5,Math.min(98,Math.floor(100*(1-dmg))));S.defPct=pct;keep();splash();
-  box.innerHTML=`<h2>Die Wettiner ziehen ab</h2><div class="big">${pct} %</div><p>der Stadt sind erhalten.</p><p class="mut">Gesamtzeit ${Math.floor(T/60)}:${String(Math.floor(T%60)).padStart(2,'0')} (Ziel ${Math.round(c.target/60)} Min.), Mauerpunkte ${S.points??20}</p><button class="b" data-go="fire">Weiter zu Kapitel 6</button>`}
+  box.innerHTML=`<h2>Die Wettiner ziehen ab</h2><div class="big">${pct} %</div><p>der Stadt sind erhalten.</p><p class="mut">Gesamtzeit ${Math.floor(T/60)}:${String(Math.floor(T%60)).padStart(2,'0')} (Ziel ${Math.round(c.target/60)} Min.), Mauerpunkte ${(+(S.points??20)).toFixed(2)}</p><button class="b" data-go="fire">Weiter zu Kapitel 6</button>`}
 }
 
 // ----- Kapitel 6: Eimerkette -----
 R.fire=()=>{$('#app').innerHTML=`<h1>Kapitel 6: Feuer!</h1>
 <div class="card"><p>Nach dem Kampf wurden die Schäden notdürftig mit Holzhäusern geflickt. Doch eines Nachts …</p><button class="b s" id="fm">Türmer-Signal: Feuer</button></div>
-<div class="card"><h2>So geht die Eimerkette</h2><ol><li>Stellt euch in einer geraden Linie auf.</li><li>Das Handy ist der Eimer: flach halten, Bildschirm nach oben, vorsichtig weiterreichen.</li><li>Wer weitergegeben hat, rennt ans Ende und reiht sich wieder ein. Jeder ist pro Runde zweimal dran.</li><li>Die letzte Person gießt aus: Handy einmal kopfüber drehen.</li></ol>
+<div class="card"><h2>So geht die Eimerkette</h2><ol><li>Stellt euch in einer geraden Linie auf, jeweils im Abstand der ausgestreckten Armlängen voneinander (eure ausgestreckten Arme berühren sich gerade noch).</li><li>Das Handy ist der Eimer: flach halten, Bildschirm nach oben, vorsichtig weiterreichen.</li><li>Wer weitergegeben hat, rennt ans Ende und reiht sich wieder ein. Jeder ist pro Runde zweimal dran.</li><li>Die letzte Person gießt aus: Handy einmal kopfüber drehen.</li></ol>
 <label>Spieler <input type="number" id="pl" value="${S.players}" min="1"></label><label>Erhaltene Stadt aus Kapitel 5 (%) <input type="number" id="dp" value="${S.defPct??60}"></label>
 <div class="row" style="margin-top:8px"><button class="b s" id="pr">Proberunde (${CFG.bucket.practice} s)</button><button class="b" id="go">Bereit – Löschen starten</button></div></div>
 ${S.firePct!=null?`<p>Letztes Ergebnis: <b>${S.firePct} %</b> gerettet.</p>`:''}`;
@@ -367,12 +378,12 @@ async function bucketRun(practice){clean();const c=CFG.bucket;wake();if(!S.sim&&
    if(r<rounds){box.innerHTML=`<p class="ok">Wasser angekommen! ${water.toFixed(0)} % in ${T.toFixed(0)} s.</p><button class="b" id="nx">Nächste Runde</button>`;$('#nx').onclick=ready}
    else finish()}
   draw();every(draw,200)}
- function finish(){const W=res.reduce((s,x)=>s+x.w,0)/res.length,T=res.reduce((s,x)=>s+x.T,0),Tz=3*2*S.players*c.secPerPass;
+ function finish(){const n=Math.max(1,S.players),sc=w=>100*Math.pow(Math.max(0,w)/100,4/n);res.forEach(x=>x.w4=sc(x.w));const W=res.reduce((s,x)=>s+x.w4,0)/res.length,T=res.reduce((s,x)=>s+x.T,0),Tz=3*2*S.players*c.secPerPass;
   const st=Math.max(0,Math.min(100,S.defPct??60))/100,F=.4+.6*(1-st),L=W/100*Math.sqrt(Math.min(1,Tz/T));
   const burned=Math.max(3,Math.min(95,100*F*(1-.8*L)));const saved=Math.round(100-burned);S.firePct=saved;keep();
   box.innerHTML=`<h2>Das Feuer ist aus</h2><div class="big">${saved} %</div><p>der Stadt habt ihr vor den Flammen gerettet.</p>
-  <table>${res.map((x,i)=>`<tr><td>Runde ${i+1}</td><td>${x.w.toFixed(0)} % Wasser</td><td>${x.T.toFixed(0)} s</td></tr>`).join('')}</table>
-  <p class="mut">Mittel ${W.toFixed(0)} % Wasser, ${T.toFixed(0)} s (Ziel ${Tz} s), erhaltene Stadt ${Math.round(st*100)} %</p><button class="b" data-go="home">Zur Übersicht</button>`}
+  <table>${res.map((x,i)=>`<tr><td>Runde ${i+1}</td><td>${x.w.toFixed(0)} % Wasser${n!==4?` (für 4 Spieler: ${x.w4.toFixed(0)} %)`:''}</td><td>${x.T.toFixed(0)} s</td></tr>`).join('')}</table>
+  <p class="mut">Mittel ${W.toFixed(0)} % Wasser${n!==4?' (auf 4 Spieler umgerechnet)':''}, ${T.toFixed(0)} s (Ziel ${Tz} s), erhaltene Stadt ${Math.round(st*100)} %</p><button class="b" data-go="home">Zur Übersicht</button>`}
  ready()}
 
 // ----- Sensoren -----
