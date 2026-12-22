@@ -17,7 +17,7 @@ window.Urkunden = (() => {
 <p>in den Jahren 1136 bis 1357 dem Kilian treu zur Seite stand, das Marktrecht entzifferte, die Stadt plante,
 <b>${pts(u.points)}</b> Mauerpunkte errichtete, <b>${esc(u.defPct)}&nbsp;%</b> der Stadt gegen die Wettiner hielt,
 <b>${esc(u.firePct)}&nbsp;%</b> vor den Flammen rettete und Chemnitz das Bleichprivileg verschaffte.</p>
-${u.quiz != null ? `<p class="mut">Im Rätsel „Wahr oder erfunden?“ richtig geraten: ${esc(u.quiz)} von 8</p>` : ''}
+${u.quiz != null ? `<p class="mut">${u.quizN ? `Im Quiz zur Geschichte richtig beantwortet: ${esc(u.quiz)} von ${esc(u.quizN)}` : `Im Rätsel „Wahr oder erfunden?“ richtig geraten: ${esc(u.quiz)} von 8`}</p>` : ''}
 <p>Gegeben zu Chemnitz, am ${fmtDate(u.date)}.</p>
 <p class="sig">Kilian, Bleichmeister</p>
 <div class="seal">K</div>
