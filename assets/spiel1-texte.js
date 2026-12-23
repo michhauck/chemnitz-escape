@@ -22,7 +22,7 @@ k1: {
   titel: 'Kapitel 1: Ein Kloster auf dem Berg', jahr: '1136',
   erz: 'Frühjahr 1136. Auf dem Berg über der Chemnitz. Der Morgennebel hängt noch über dem Fluss.',
   kilian: [
-    'Seht ihr die Holzgerüste da oben? Dort wird die Kirche der heiligen Maria stehen. Die Mönche sind Benediktiner aus dem Kloster Pegau. Sie beten siebenmal am Tag, und sie arbeiten dazwischen mehr als jeder Bauer, den ich kenne.',
+    'Seht ihr die Holzgerüste da oben? Dort wird die Kirche der heiligen Maria stehen. Die Mönche sind Benediktiner aus dem Kloster Pegau. Sie beten achtmal am Tag, einmal davon mitten in der Nacht, und sie arbeiten dazwischen mehr als jeder Bauer, den ich kenne.',
     'Heute ist ein besonderer Tag. Um halb elf wird der Bauplatz feierlich geweiht, und ein Gesandter von Kaiser Lothar kommt hoch zu Pferd den Berg herauf. Ich will ihn sehen. Ich muss ihn sehen!',
     'Aber Bruder Anselm, der Cellerar, hat mir eine Wachstafel in die Hand gedrückt. Zwölf Arbeiten, alle heute. Und er sagt: Wer seine Arbeit nicht schafft, steht während der Zeremonie im Ziegenstall.',
     'Helft ihr mir, meinen Tag zu planen?'
@@ -41,12 +41,12 @@ k1: {
     fehlt: 'Da liegen noch Karten auf meiner Wachstafel. Alle zwölf Arbeiten müssen heute erledigt werden.'
   },
   ende: [
-    'Geschafft! Ich bin verschwitzt und habe Mehl im Haar, aber ich habe zumindest einen Platz in der letzten Reihe gefunden.',
+    'Geschafft! Ich bin verschwitzt, aber ich habe zumindest einen Platz in der letzten Reihe gefunden.',
     'Der Abt hebt die Hände, der Gesandte des Kaisers verliest eine Urkunde. Der Kaiser schenkt dem Kloster Land, viel Land, rund um den Berg. Die Mönche singen. Und Bruder Anselm schaut mich an und nickt. Nur ganz kurz, aber ich habe es gesehen.',
     'Am Abend sagt er: Wer so gut planen kann, soll auch schreiben lernen. Morgen kommst du in die Schreibstube.'
   ],
   chronik: 'Kilian ritzt den ersten Buchstaben in seine Wachstafel:',
-  info: 'Um 1136 gründete Kaiser Lothar III. auf dem heutigen Schloßberg ein Benediktinerkloster. Die ersten Mönche kamen aus Pegau. Die Gebetszeiten richteten sich eigentlich nach dem Sonnenstand, im Spiel sind sie vereinfacht.',
+  info: 'Um 1136 gründete Kaiser Lothar III. auf dem heutigen Schloßberg ein Benediktinerkloster. Die ersten Mönche kamen aus Pegau. Gebaut wurde an der Klosterkirche fast hundert Jahre: Der Chor entstand im 12. Jahrhundert, das Langhaus erst im frühen 13. Jahrhundert. Die Mönche beteten achtmal am Tag. Die Vigil um Mitternacht fehlt in Kilians Tagesplan, weil er da schläft. Die Gebetszeiten richteten sich eigentlich nach dem Sonnenstand, im Spiel sind sie vereinfacht.',
   weiter: 'Weiter in die Schreibstube'
 },
 k2: {
@@ -59,10 +59,10 @@ k2: {
     'Der Abt liest sie vor: Der König erlaubt einen öffentlichen Markt am Ort Kamenicz. Jubel in der Schreibstube!',
     'Aber dann wird Bruder Notker, unser ältester Schreiber, ganz still. Er hält das Pergament gegen das Fenster. Seht ihr das? Hier hat jemand die Schrift abgeschabt und mit schwärzerer Tinte neu geschrieben. Hat jemand die Urkunde des Königs gefälscht? Und was stand dort vorher?'
   ],
-  aufgabe: 'Untersucht die Urkunde. Was stand ursprünglich unter der radierten Stelle? Nutzt das Streiflicht und die Wortliste. Gebt den ganzen radierten Wortlaut ein.',
+  aufgabe: 'Untersucht die Urkunde. Was stand ursprünglich unter der radierten Stelle? Nutzt die Wortliste. Wenn ihr nicht weiterkommt, holt euch Hilfe. Gebt den ganzen radierten Wortlaut ein.',
   hinweise: [
-    'Achte auf die hellere, aufgeraute Stelle mitten im Text. Dort wurde geschabt.',
-    'Schalte das Streiflicht ein: Es lässt die neue Tinte verblassen und die alte hervortreten.',
+    'Bruder Notker bringt euch eine Kerze. Haltet sie flach an das Pergament: Im Streiflicht verblasst die neue Tinte, und die alte Schrift tritt hervor. Mit dem Knopf „Streiflicht an“ könnt ihr es jetzt ausprobieren.',
+    'Achtet auf die hellere, aufgeraute Stelle mitten im Text. Dort wurde geschabt.',
     'Unter der Rasur stehen sechs Wörter. Die Wortliste hilft beim Entziffern.'
   ],
   fast: 'Fast! Ein paar Buchstaben stimmen noch nicht.',
@@ -93,7 +93,7 @@ k3: {
 },
 k4: {
   titel: 'Kapitel 4: Die Mauer', jahr: 'um 1200–1264',
-  erz: 'Um 1200 zieht die Stadt hinunter in die Talaue. Rund um einen neuen Markt mit der Jakobikirche wachsen Häuser aus Holz. 1216 nennt man Chemnitz zum ersten Mal „civitas“, Stadt.',
+  erz: 'Um 1200 zieht die Stadt hinunter in die Talaue. Rund um einen neuen Markt mit der Jakobikirche wachsen Häuser aus Holz. 1216 nennt man Chemnitz zum ersten Mal „civitas“, Stadt. Im ersten Zinsregister stehen gerade einmal 15 Bürger.',
   kilian: [
     'Wisst ihr, was eine Stadt von einem Dorf unterscheidet? Nicht der Markt. Nicht die Kirche. Die Mauer.',
     'Jede Nacht höre ich die Geschichten: Räuber, die Höfe anzünden. Ritter, die Kaufleuten auf der Straße auflauern. Und hinter den Hügeln die Markgrafen von Meißen, die längst ein Auge auf unsere reiche kleine Stadt geworfen haben.',
@@ -130,7 +130,7 @@ k5: {
   start: 'Seid ihr bereit? Wenn ihr auf Start drückt, gibt es kein Zurück. Voller Einsatz ist gefragt, ansonsten endet die Geschichte der Stadt hier.',
   signal: 'Der Türmer bläst! Welches Tor wird angegriffen? Lauft!',
   amTor: 'Sie klettern die Leitern hoch! Werft! Werft!',
-  zurueck: 'Sie weichen zurück! Schnell zurück zum Turm!',
+  zurueck: 'Sie weichen zurück! Schnell zurück zur Stadtmitte!',
   gut: 'Sie ziehen ab! Die Wettiner ziehen ab! Die Mauer hat gehalten, und ihr wart schneller als jeder Feind. Ein paar Scheunen vor dem Tor brennen, aber die Stadt steht. {n} % unserer Stadt sind erhalten.',
   mittel: 'Sie sind weg, aber sie haben uns hart getroffen. An zwei Stellen waren sie schon über der Mauer, ganze Gassen sind zerstört. {n} % unserer Stadt sind erhalten.',
   schwach: 'Ich kann es kaum ansehen. Sie sind abgezogen, aber die halbe Stadt liegt in Trümmern. Die Menschen schlafen in Zelten und Scheunen. Nur {n} % unserer Stadt sind erhalten.'
@@ -185,17 +185,23 @@ epilog: {
   kilian: [
     'Ihr habt euch sicher gewundert. Ein Junge, der 1136 Ziegen melkt und 1357 noch Leinen bleicht? Das sind über 220 Jahre. So alt wird kein Mensch.',
     'Ich verrate euch ein Geheimnis: Es gab nicht einen Kilian. Es gab viele. Den Jungen, der beim Kloster half. Die Schreiber, die Marktleute, die Ratsherren. Die Maurer, die Steine schleppten, und die Frauen und Männer, die nachts in der Eimerkette standen. Sieben, acht Generationen, die alle ein Stück dieser Stadt gebaut haben.',
-    'Und noch etwas muss ich gestehen. Nicht alles, was ich euch erzählt habe, ist genau so passiert. Wollt ihr raten, was stimmt?'
+    'Und noch etwas muss ich gestehen. Nicht alles, was ich euch erzählt habe, ist genau so passiert. Mal sehen, ob ihr wisst, was wirklich geschah.'
   ],
   quiz: [
-    { a: 'Kilian erlebt alles von 1136 bis 1357.', w: false, l: 'Erfunden. Das sind über 220 Jahre, also etwa sieben bis acht Generationen.' },
-    { a: 'Kaiser Lothar III. gründet um 1136 das Benediktinerkloster.', w: true, l: 'Wahr.' },
-    { a: 'König Konrad III. verleiht 1143 das Marktrecht für den „locus Kamenicz“.', w: true, l: 'Wahr. Das Siegel am Original ist eine spätere Fälschung, eine Textstelle ist radiert und überschrieben. Der Wortlaut unter der Rasur im Spiel ist erfunden.' },
-    { a: 'Barbarossa gründet eine Reichsstadt bei der Johanniskirche.', w: true, l: 'Vermutlich wahr, aber nicht sicher belegt (1171–1174).' },
-    { a: 'Chemnitz hatte eine Mauer mit vier Toren.', w: true, l: 'Wahr. Erste Erwähnung 1264 bzw. 1296, Ring ca. 1.650 m.' },
-    { a: 'Die Wettiner stürmen die Mauern von Chemnitz.', w: false, kilian: 'Der Angriff auf unsere Mauer? Den habe ich erfunden. Die Wettiner haben Chemnitz nie gestürmt. Die Entscheidung fiel weit weg, am 31. Mai 1307 bei Lucka in Thüringen. Dort besiegte Markgraf Friedrich von Meißen das Heer des Königs. Ein Jahr später, 1308, fiel Chemnitz an die Wettiner, ganz ohne Kampf um unsere Mauer. Aber ich wollte, dass ihr spürt, wie es ist, eine Stadt zu verteidigen.' },
-    { a: '1333 brennt die Stadt.', w: true, l: 'Wahr. Weitere Brände folgten 1379, 1389 und 1395.' },
-    { a: 'Die Wettiner verleihen 1357 das Bleichprivileg.', w: true, l: 'Wahr. Die Markgrafen von Meißen stellten es am 14. Dezember 1357 in Dresden aus; das Original liegt im Stadtarchiv.' }
+    { k: 'Kapitel 1 · Kloster', f: 'Welcher Orden schickte die ersten Mönche nach Chemnitz?', o: ['Benediktiner', 'Zisterzienser', 'Franziskaner', 'Dominikaner'], l: 'Benediktiner. Die Mönche kamen aus dem Kloster Pegau und lebten nach der Regel „bete und arbeite“.' },
+    { k: 'Kapitel 1 · Kloster', f: 'Wie lange baute man an der ersten Klosterkirche?', o: ['Fast 100 Jahre', 'Einen Sommer', 'Etwa 10 Jahre', 'Sie wurde nie begonnen'], l: 'Fast 100 Jahre. Der Chor entstand in der zweiten Hälfte des 12. Jahrhunderts, das Langhaus erst im frühen 13. Jahrhundert.' },
+    { k: 'Kapitel 2 · Marktrecht', f: 'Was verlieh König Konrad III. dem Ort im Jahr 1143?', o: ['Marktrecht', 'Stadtrecht', 'Münzrecht', 'Bergrecht'], l: 'Marktrecht. Laut Urkunde sollten die Bewohner des Marktes in allen Provinzen des Reiches keinen Zoll zahlen. So wollte man Fernhändler nach Chemnitz locken.' },
+    { k: 'Kapitel 2 · Marktrecht', f: 'Was ist an der Originalurkunde von 1143 verdächtig?', o: ['Das Siegel ist eine spätere Fälschung', 'Sie ist auf Papier geschrieben', 'Sie ist auf Deutsch geschrieben', 'Das Jahr fehlt'], l: 'Das Siegel ist eine spätere Fälschung. Dazu ist eine Stelle radiert und überschrieben, genau wie im Rätsel. Der Wortlaut unter der Rasur im Spiel ist erfunden.' },
+    { k: 'Kapitel 3 · Stadt', f: 'Wem unterstand die junge Stadt Chemnitz?', o: ['Dem Kaiser und dem Reich', 'Dem Bischof von Meißen', 'Dem Abt des Klosters', 'Dem König von Böhmen'], l: 'Dem Kaiser und dem Reich. Um 1290 heißt Chemnitz eine Stadt, die zum Reich gehört. Dass Barbarossa sie selbst gegründet hat, vermuten Historiker nur.' },
+    { k: 'Kapitel 3 · Stadt', f: 'Wie viele Bürger nennt das erste Zinsregister der Stadt im frühen 13. Jahrhundert?', o: ['15', '5', '150', '1.500'], l: '15. Die Stadt fing klein an: Zuerst waren nur der Markt und die Lange Straße bebaut.' },
+    { k: 'Kapitel 4 · Mauer', f: 'Wann wird die Chemnitzer Stadtmauer zum ersten Mal erwähnt?', o: ['Um 1260', '1143', '1450', '1618'], l: 'Um 1260. Damals lag die Johanniskirche „außerhalb der Mauern“.' },
+    { k: 'Kapitel 4 · Mauer', f: 'Welcher Turm der alten Stadtbefestigung steht noch heute?', o: ['Der Rote Turm', 'Der Johannisturm', 'Der Klosterturm', 'Der Pulverturm'], l: 'Der Rote Turm. Er ist das älteste erhaltene Bauwerk der Innenstadt.' },
+    { k: 'Kapitel 5 · Wettiner', f: 'Wo fiel 1307 die Entscheidung zwischen den Wettinern und dem König?', o: ['Bei Lucka in Thüringen', 'Vor den Mauern von Chemnitz', 'In Dresden', 'In Prag'], kilian: 'Bei Lucka. Der Angriff auf unsere Mauer? Den habe ich erfunden. Die Wettiner haben Chemnitz nie gestürmt. Die Entscheidung fiel weit weg, am 31. Mai 1307 bei Lucka in Thüringen. Dort besiegte Markgraf Friedrich von Meißen das Heer des Königs. Aber ich wollte, dass ihr spürt, wie es ist, eine Stadt zu verteidigen.' },
+    { k: 'Kapitel 5 · Wettiner', f: 'Wer nahm Stadt und Kloster 1308 unter seinen Schutz?', o: ['Markgraf Friedrich der Freidige von Meißen', 'König Albrecht I.', 'Der Abt von Pegau', 'Der Herzog von Böhmen'], l: 'Markgraf Friedrich der Freidige. Ab 1308 gehörte Chemnitz den Wettinern, ganz ohne Kampf um die Mauer.' },
+    { k: 'Kapitel 6 · Brand', f: 'In welchem Jahr brannte Chemnitz, wie im Spiel?', o: ['1333', '1143', '1500', '1631'], l: '1333. Weitere große Brände folgten 1379, 1389 und 1395.' },
+    { k: 'Kapitel 6 · Brand', f: 'Warum brannten mittelalterliche Städte so leicht?', o: ['Die Häuser waren meist aus Holz und eng gebaut', 'Es gab keine Brunnen', 'Die Mauer hielt den Wind ab', 'Man heizte mit Öl'], l: 'Holz und Enge. Ein Funke genügte, und das Feuer sprang von Dach zu Dach.' },
+    { k: 'Kapitel 7 · Bleiche', f: 'Was wurde auf den Chemnitzer Bleichwiesen gebleicht?', o: ['Leinen', 'Wolle', 'Leder', 'Papier'], l: 'Leinen aus Flachs. Wochenlang lag es auf der Wiese, wurde begossen und von der Sonne gebleicht.' },
+    { k: 'Kapitel 7 · Bleiche', f: 'Was erlaubte das Bleichprivileg von 1357?', o: ['Nur diese Bleiche durfte es geben, niemand sonst im Umkreis von zehn Meilen', 'Steuerfreiheit für alle Bürger', 'Eigene Münzen zu prägen', 'Leinen ohne Zoll auszuführen'], l: 'Das Monopol. In Wahrheit bekamen es vier Männer aus Freiberg, Mittweida und Chemnitz. Kilian, den Bleichmeister, gab es nicht.' }
   ],
   abschied: [
     'Wenn ihr heute durch Chemnitz geht, schaut genau hin. Der Rote Turm stammt noch aus unserer Zeit. Auf dem Schloßberg steht die Kirche des Klosters. Und am Markt, wo ich einst den Markt ausrief, treffen sich die Menschen bis heute.',
