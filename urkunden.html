@@ -24,7 +24,7 @@ body{background:var(--desk);color:#f3ead7}
 <script src="assets/urkunde.js"></script>
 <script>
 const L=document.getElementById('list'),V=document.getElementById('view');
-const NAMES={1:'Spiel 1: Vom Kloster zur Stadt',2:'Spiel 2: Agricola',3:'Spiel 3'};
+const NAMES={1:'Spiel 1: Vom Kloster zur Stadt',2:'Spiel 2: Wie viel Wald ist Silber wert?',3:'Spiel 3'};
 function draw(){const l=Urkunden.list().slice().reverse();
  L.innerHTML=l.length?l.map(u=>`<div class="item"><div><b>${Urkunden.esc(u.team)}</b><div class="mut">${NAMES[u.spiel]||'Spiel '+u.spiel} · ${Urkunden.fmtDate(u.date)}</div></div>
  <div class="row"><button data-v="${u.id}">Ansehen</button><button class="s" data-d="${u.id}">Löschen</button></div></div>`).join('')
