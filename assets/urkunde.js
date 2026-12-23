@@ -23,6 +23,19 @@ ${u.quiz != null ? `<p class="mut">Im Rätsel „Wahr oder erfunden?“ richtig 
 <div class="seal">K</div>
 </div>`;
     }
+    if (u.spiel === 2) {
+      const [w, r, a] = u.werte;
+      return `<div class="cert">
+<h2>Das dreizehnte Buch</h2>
+<p>Das Team</p>
+<p class="team">${esc(u.team)}</p>
+<p>hat am ${fmtDate(u.date)} in Chemnitz alle sieben Blätter des dreizehnten Buches gefunden und den Förster Caspar Röder aus dem Roten Turm befreit.</p>
+<p>Unter seinem Rat stand es im Jahr 1712 so um die Stadt: Wald <b>${esc(w)}</b>, Wohlstand <b>${esc(r)}</b>, Ansehen <b>${esc(a)}</b>. Sein Chemnitz heißt: <b>${esc(u.ende)}</b>.</p>
+<p>Auf die Frage, was heute unser Holz ist, antwortete das Team: <b>${esc(u.antwort)}</b></p>
+<p class="sig">Georgius Agricola · Hans Carl von Carlowitz</p>
+<div class="seal" style="font-size:20px">XIII</div>
+</div>`;
+    }
     return `<div class="cert"><h2>Urkunde</h2><p class="team">${esc(u.team)}</p><p>Spiel ${esc(u.spiel)}</p><p>Gegeben zu Chemnitz, am ${fmtDate(u.date)}.</p></div>`;
   }
   return { list, add, remove, html, esc, fmtDate };
