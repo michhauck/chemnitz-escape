@@ -114,7 +114,8 @@ window.TEXT2 = {
     "text": [
      "Ihr habt ein Blatt gefunden, und schon will es etwas von euch. Auf der Rückseite steht eine Frage an den Rat der Stadt. Der Rat seid ab jetzt ihr.",
      "Drei Dinge müsst ihr im Blick behalten: den **Wald**, den **Wohlstand** und das **Ansehen** der Stadt. Jede Entscheidung verändert sie. Manche Folgen seht ihr sofort, andere erst an der nächsten Station.",
-     "Der Wald wächst nach, aber langsam. Ist er fast verschwunden, kommt er kaum zurück. Und fällt er unter 25, wird das Holz so knapp, dass es die Stadt an jeder Station Geld kostet.",
+     "Der Wald wächst nach, aber nur, solange es Wald gibt. Je weniger Bäume stehen, desto langsamer kommen neue.",
+     "Behaltet auch die Leute im Blick. Ein armer oder ein ungeliebter Rat bleibt nicht lange im Amt.",
      "Eure Rätsel werden dadurch nicht leichter oder schwerer. Sprecht miteinander, und stimmt dann ab."
     ]
    },
@@ -145,13 +146,7 @@ window.TEXT2 = {
     "wer": "Carlowitz",
     "text": [
      "Sie steht also noch! In meiner Zeit lag diese Kirche draußen vor dem Tor, zwischen Gärten und Gräbern.",
-     "Agricola war Arzt. Er ist um seine Kranken herumgegangen und hat sie von allen Seiten betrachtet, bevor er ein Wort sagte. Genau das verlangt er jetzt von euch."
-    ]
-   },
-   {
-    "wer": "Agricolas Hinweis",
-    "text": [
-     "Dieses Haus hat vier Gesichter, und jedes schaut mit anderen Augen in die Welt. Folgt der Sonne von ihrem Aufgang bis dorthin, wo sie niemals steht. Zählt die Augen."
+     "Zu dieser Kirche hat Agricola vier Fenster gezeichnet und ein paar Zeilen dazu geschrieben. Seht selbst."
     ]
    }
   ]
@@ -159,6 +154,32 @@ window.TEXT2 = {
  "s1r": {
   "titel": "Rätsel: Folgt der Sonne",
   "teile": [
+   {
+    "wer": "Agricolas Hinweis",
+    "text": [
+     "Dieses Haus hat vier Gesichter, und jedes schaut mit anderen Augen in die Welt. Folgt der Sonne von ihrem Aufgang bis dorthin, wo sie niemals steht. Zählt die Augen."
+    ]
+   },
+   {
+    "wer": "Carlowitz (Wahl)",
+    "text": [
+     "So schrieb man vor 150 Jahren. Kommt ihr mit seinen alten Worten zurecht, oder soll ich sie euch übersetzen?"
+    ]
+   },
+   {
+    "wer": "Wahl",
+    "text": [
+     "Wir knobeln selbst (Rätselprofis)",
+     "Carlowitz soll übersetzen (leichter)",
+     "Das gilt für alle Rätsel. Ihr könnt jederzeit im Menü wechseln."
+    ]
+   },
+   {
+    "wer": "Carlowitz (Übersetzung)",
+    "text": [
+     "Agricola war Arzt. Er ist um seine Kranken herumgegangen und hat sie von allen Seiten betrachtet, bevor er ein Wort sagte. Genau das verlangt er jetzt von euch."
+    ]
+   },
    {
     "wer": "Aufgabe (Bildschirm)",
     "text": [
@@ -380,6 +401,12 @@ window.TEXT2 = {
     ]
    },
    {
+    "wer": "Profi",
+    "text": [
+     "Vier Stämme sprechen mit euch. Findet sie, und jeder gibt euch sein Zeichen. Tippt auf „Gefunden“, wenn sich alle im Team einig sind."
+    ]
+   },
+   {
     "wer": "Wenn alle gefunden sind",
     "text": [
      "Vier Bäume, vier Zeichen. Aber in welcher Reihenfolge?"
@@ -397,6 +424,12 @@ window.TEXT2 = {
     ]
    },
    {
+    "wer": "Profi",
+    "text": [
+     "So sah ich sie, und nur von einer einzigen Stelle sieht man sie so. Lest ihre Zeichen, wie man eine Zeile liest."
+    ]
+   },
+   {
     "wer": "Hinweis 1",
     "text": [
      "Geht langsam um das Beet herum und haltet die Zeichnung neben den echten Wald. Achtet darauf, wer vor wem steht."
@@ -411,7 +444,7 @@ window.TEXT2 = {
    {
     "wer": "Hinweis 3",
     "text": [
-     "Ganz links steht der Armstumpf, ganz rechts der Riese. Die Rote und der Längste stehen dazwischen. Wer steht näher am Armstumpf?"
+     "Der Plan zeigt das Beet von oben und die Stelle, an der Agricola stand. Die vier dunklen Punkte sind eure Bäume. Ganz links steht der Armstumpf, ganz rechts der Riese."
     ]
    },
    {
@@ -538,6 +571,18 @@ window.TEXT2 = {
     ]
    },
    {
+    "wer": "Carlowitz (nur leicht)",
+    "text": [
+     "Sucht unter den Arkaden am Rand des Marktes."
+    ]
+   },
+   {
+    "wer": "Carlowitz (nur Profi)",
+    "text": [
+     "Eine so hohe Gestalt lässt sich nicht gern nassregnen. Er hat sich am Rand des Marktes versteckt."
+    ]
+   },
+   {
     "wer": "Button",
     "text": [
      "Zum Markt"
@@ -556,7 +601,13 @@ window.TEXT2 = {
     "wer": "Carlowitz",
     "text": [
      "Halt, bleibt kurz stehen. Hier war das Johannistor. Eben wart ihr noch Vorstadt, ab jetzt seid ihr Stadt.",
-     "Und wer sitzt da? Ein Schmied und eine Spinnerin. Metall und Garn, davon lebt Chemnitz. Aber fragt den Schmied einmal nach seinem Vorgänger. Die Tafel weiß Bescheid."
+     "Und wer sitzt da? Ein Schmied und eine Spinnerin. Metall und Garn, davon lebt Chemnitz. Aber fragt den Schmied einmal nach seinem Vorgänger."
+    ]
+   },
+   {
+    "wer": "Carlowitz (nur leicht)",
+    "text": [
+     "Die Tafel am Brunnen weiß Bescheid."
     ]
    },
    {
@@ -631,9 +682,15 @@ window.TEXT2 = {
     ]
    },
    {
+    "wer": "Profi",
+    "text": [
+     "Kein Wort, nur Zahlen. Wer lesen will, was ich schrieb, muss lesen, was man über mich schrieb."
+    ]
+   },
+   {
     "wer": "Geheimtext",
     "text": [
-     "8-3 · 2-4-3 · 3-2-7 · 1-6-1 · 4-7-4 · 8-4-3 · 2-3-6 · 3-3-5 · 1-2-2 · 2-6-2 · 7-2-2 · 5-3-6 · 4-3"
+     "8-3 · 6-5-2 · 3-2-7 · 1-6-1 · 4-7-4 · 8-4-3 · 1-3-3 · 3-3-5 · 1-2-2 · 4-1-4 · 7-2-2 · 1-5-3 · 4-3"
     ]
    },
    {
@@ -657,7 +714,7 @@ window.TEXT2 = {
    {
     "wer": "Hinweis 3",
     "text": [
-     "8-3 ist das dritte Wort in Zeile acht: ER. 2-4-3 ist der dritte Buchstabe von BÜRGERMEISTER: R. Jetzt ihr!"
+     "8-3 ist das dritte Wort in Zeile acht: ER. 6-5-2 ist der zweite Buchstabe von ARZT: R. Jetzt ihr!"
     ]
    },
    {
@@ -855,6 +912,18 @@ window.TEXT2 = {
     ]
    },
    {
+    "wer": "Profi",
+    "text": [
+     "Vier Stimmen, vier Gesichter. Ich lese sie wie eine Zeile, doch sie sprechen durcheinander. Nennt mir zu jeder Stimme ihren Platz."
+    ],
+    "liste": [
+     "„Mein Kind friert, denn das Holz fehlt.“",
+     "„Ich zahle den Schacht und will Gewinn sehen.“",
+     "„Ich schreibe auf, was der Berg verbirgt.“",
+     "„Mit meinen Händen breche ich das Erz.“"
+    ]
+   },
+   {
     "wer": "Hinweis 1",
     "text": [
      "Seht ihr nur zwei Figuren? Dann steht ihr zu nah am Portal. An den Ecken warten noch zwei."
@@ -898,7 +967,13 @@ window.TEXT2 = {
    {
     "wer": "Aufgabe (Bildschirm)",
     "text": [
-     "An der linken Seite stehen drei Apostel auf Sockeln. Zählt sie vom Hauptportal aus. Gebt drei Nummern ein: Wer hält einen Schlüssel? Wer hält nur noch einen abgebrochenen Schaft? Wer hat weder Schlüssel noch Schaft?"
+     "An der linken Seite stehen drei Apostel auf Sockeln. Zählt sie vom Hauptportal aus und schaut auf ihre Hände. Gebt drei Nummern ein: Wer hat sein Buch geschlossen? Wer liest noch in seinem offenen Buch? Wem ist zerbrochen, was er in der Hand hält?"
+    ]
+   },
+   {
+    "wer": "Profi",
+    "text": [
+     "Ein Buch ist zu, denn alles ist gesagt. Ein Buch ist offen, denn einer liest noch. Und einer hält nur den Rest von dem, was er einst trug. Zählt vom großen Tor her."
     ]
    },
    {
@@ -910,13 +985,13 @@ window.TEXT2 = {
    {
     "wer": "Hinweis 2",
     "text": [
-     "Petrus erkennt man immer am Schlüssel, er öffnet damit den Himmel. Er steht in der Mitte."
+     "Petrus steht in der Mitte. Oft malt man ihn mit einem Schlüssel. Hier hält er nur ein Buch, und es ist geschlossen."
     ]
    },
    {
     "wer": "Hinweis 3",
     "text": [
-     "Der Code beginnt mit 2. Wer hält einen Stab, dem oben etwas fehlt?"
+     "Der Code beginnt mit 2. Der Apostel mit dem Stab liest in einem offenen Buch."
     ]
    },
    {
@@ -938,13 +1013,14 @@ window.TEXT2 = {
    {
     "wer": "Agricolas Blatt",
     "text": [
-     "Ein Schlüssel öffnet, eine Klinge tötet. Beides ist aus Metall. Meine Gegner sagen: Lasst das Erz im Berg, dann gibt es keine Kriege. Ich habe ihnen im ersten meiner zwölf Bücher geantwortet. Lest die Antwort am Alten Rathaus, dort halten zwei Frauen sie in der Hand."
+     "Ein Buch ist offen, ein Buch ist zu. Auch ich habe zwölf Bücher geschrieben, und wer mich verurteilt, hat sie meist nicht aufgeschlagen. Meine Gegner sagen: Lasst das Erz im Berg, dann gibt es keine Kriege. Ich habe ihnen im ersten Buch geantwortet. Lest die Antwort am Alten Rathaus, dort halten zwei Frauen sie in der Hand."
     ]
    },
    {
     "wer": "Carlowitz",
     "text": [
-     "Dieses Blatt ist jünger als die anderen. Jemand hat es neu versteckt, als die vier Figuren hier aufgestellt wurden, im Jahr 1912. Achtung: Es zählt das Alter der Figuren, nicht das der Kirche. Die Kirche ist viel älter, sie wurde ab etwa 1350 gebaut."
+     "Der Apostel mit dem Stab und dem offenen Buch ist Jakobus. Nach ihm heißt diese Kirche. Er liest also vor seiner eigenen Tür.",
+     "Die Kirche wurde ab etwa 1350 gebaut. Die vier Figuren an der Westfassade stehen seit 1912 dort."
     ]
    },
    {
@@ -1038,13 +1114,25 @@ window.TEXT2 = {
    {
     "wer": "Carlowitz",
     "text": [
-     "Zwei Frauen aus Stein, die eine Antwort in der Hand halten. Sucht das Portal am Turm des Alten Rathauses. Es ist nicht weit."
+     "Zwei Frauen aus Stein, die eine Antwort in der Hand halten. Sie warten am Alten Rathaus. Vorher müsst ihr mir einen Gefallen tun: In einem Fenster hängt eine Ordnung, und Ordnungen machen mich neugierig."
+    ]
+   },
+   {
+    "wer": "Carlowitz (nur leicht)",
+    "text": [
+     "Das Fenster findet ihr auf der Rückseite des Rathauses, direkt neben der Kirche."
+    ]
+   },
+   {
+    "wer": "Carlowitz (nur Profi)",
+    "text": [
+     "Geht also nicht zu schnell an den Fenstern vorbei."
     ]
    },
    {
     "wer": "Button",
     "text": [
-     "Zum Alten Rathaus"
+     "Wir gehen los"
     ]
    }
   ]
@@ -1053,13 +1141,13 @@ window.TEXT2 = {
   "titel": "Unterwegs: Die Toilettenordnung (freiwillig)",
   "teile": [
    {
-    "wer": "Erscheint zwischen Jakobikirche und Rathaus.",
+    "wer": "Erscheint an der Rückseite des Rathauses, direkt neben der Jakobikirche, vor dem Portal.",
     "text": []
    },
    {
     "wer": "Carlowitz",
     "text": [
-     "Wartet. In diesem Fenster hängt eine Ordnung. Ich liebe Ordnungen! Es geht um … Oh. Nun gut. Auch das gehört zum Leben.",
+     "Habt ihr das Fenster mit der Ordnung gefunden? Ich liebe Ordnungen! Es geht um … Oh. Nun gut. Auch das gehört zum Leben.",
      "Eine dieser Regeln würde ich sofort unterschreiben. Welche?"
     ]
    },
@@ -1101,7 +1189,7 @@ window.TEXT2 = {
    {
     "wer": "Buttons",
     "text": [
-     "Weiter · Überspringen"
+     "Weiter zum Portal am Rathausturm · Überspringen"
     ]
    }
   ]
@@ -1146,6 +1234,12 @@ window.TEXT2 = {
     ]
    },
    {
+    "wer": "Profi",
+    "text": [
+     "Fünf Lügen stehen in dieser Zeichnung. Legt den Finger darauf."
+    ]
+   },
+   {
     "wer": "Bei jedem Fund",
     "text": [],
     "liste": [
@@ -1153,7 +1247,7 @@ window.TEXT2 = {
      "**Sieben Rosetten:** „Richtig! Am echten Fries blühen acht.“ Stück: *hat der Gießer,*",
      "**Zwei Engel:** „Richtig! Einer fehlt, es sind drei.“ Stück: *und wie viele*",
      "**Die Zahl 1595:** „Richtig! Im Schild steht 1559.“ Stück: *Glocken erklingen*",
-     "**Kopf ohne Bart:** „Richtig! Der rechte Kopf im Bogenfeld trägt einen Bart.“ Stück: *für ihn?*"
+     "**Kopf ohne Bart:** „Richtig! Der rechte Kopf im Bogenfeld trägt einen Bart.“ Stück: *im Glockenspiel?*"
     ]
    },
    {
@@ -1188,13 +1282,19 @@ window.TEXT2 = {
    {
     "wer": "Die ganze Frage",
     "text": [
-     "Den wievielten Platz hat der Gießer, und wie viele Glocken erklingen für ihn?"
+     "Den wievielten Platz hat der Gießer, und wie viele Glocken erklingen im Glockenspiel?"
     ]
    },
    {
     "wer": "Aufgabe (Bildschirm)",
     "text": [
      "Die Antwort steht auf den Tafeln im Durchgang hinter dem Portal. Gebt beide Zahlen ein."
+    ]
+   },
+   {
+    "wer": "Profi",
+    "text": [
+     "Geht durch das Tor, das ihr nun besser kennt als mein Zeichner. Dahinter steht die Antwort."
     ]
    },
    {
@@ -1242,7 +1342,7 @@ window.TEXT2 = {
     "wer": "Carlowitz",
     "text": [
      "Für die Axt? Agricola, Ihr überrascht mich.",
-     "Passt auf beim Jahr: 1559 gehört zum Portal. Es stand früher am Haus eines Tuchhändlers und kam erst 1910 an diesen Turm. Mit dem Rathaus selbst hat man 1496 begonnen. Dieses Jahr zählt."
+     "Das Portal trägt die Jahreszahl 1559. Es gehörte früher zum Haus eines Tuchhändlers und kam erst 1910 an diesen Turm. Mit dem Bau des Rathauses selbst hat man 1496 begonnen."
     ]
    },
    {
@@ -1383,7 +1483,7 @@ window.TEXT2 = {
    {
     "wer": "Carlowitz",
     "text": [
-     "Hier sitzt also euer Rat! Lebt er vom Holz? Nein? Wovon dann? Erzählt es mir später.",
+     "Hier sitzt also euer Rat! Lebt er vom Holz? Nein? Wovon dann?",
      "Sucht zuerst im Foyer den Brunnen an der Wand. In welchem Jahr hat man ihn beschriftet?"
     ]
    },
@@ -1414,7 +1514,7 @@ window.TEXT2 = {
    {
     "wer": "Wenn gelöst",
     "text": [
-     "1911, merkt es euch. Und jetzt hinauf in die zweite Etage. Dort schauen euch die Bürgermeister an."
+     "1911 also, ein Jahr nach dem Umzug des Portals. Und jetzt hinauf in die zweite Etage. Dort schauen euch die Bürgermeister an."
     ]
    }
   ]
@@ -1431,13 +1531,19 @@ window.TEXT2 = {
    {
     "wer": "Aufgabe (Bildschirm)",
     "text": [
-     "Ihr seht vier gezeichnete Ausschnitte: eine Uhrkette, drei Orden, eine Brille in der Hand, einen weißen Schnurrbart. Sucht die Porträts dazu. Auf den Schildern stehen die Amtszeiten. Wie viele Jahre war jeder im Amt? Gebt die vier Zahlen in der Reihenfolge der Ausschnitte ein."
+     "Ihr seht vier gezeichnete Porträts. Im Rathaus hängen noch mehr Bürgermeister, vergleicht also genau: Was tragen sie, und was tun ihre Hände? Auf den Schildern stehen die Amtszeiten. Wie viele Jahre war jeder im Amt? Gebt die vier Zahlen in der Reihenfolge der Zeichnungen ein."
+    ]
+   },
+   {
+    "wer": "Profi",
+    "text": [
+     "Diese vier meine ich, und keinen ihrer Nachbarn. Der Reihe nach."
     ]
    },
    {
     "wer": "Hinweis 1",
     "text": [
-     "Achtet nicht auf die Gesichter, sondern auf die Kleinigkeiten. Alle vier hängen in der zweiten Etage."
+     "Achtet auf die Hände: Eine liegt auf einem roten Stuhl, eine auf einer Urkunde mit Siegel, eine hält eine Brille, eine hält zerknitterte Papiere. Alle vier Gemälde hängen in der zweiten Etage."
     ]
    },
    {
@@ -1449,13 +1555,13 @@ window.TEXT2 = {
    {
     "wer": "Hinweis 3",
     "text": [
-     "Sie heißen Beck, Müller, Sturm und André, genau in der Reihenfolge der Ausschnitte. Zusammen haben sie 69 Jahre regiert."
+     "Sie heißen Beck, Müller, Sturm und André, genau in der Reihenfolge der Zeichnungen. Zusammen haben sie 69 Jahre regiert."
     ]
    },
    {
     "wer": "Falsche Eingabe",
     "text": [
-     "Die Kette hat eine Lücke. Zusammen müssen es 69 Jahre sein."
+     "Die Kette hat eine Lücke. Zusammen müssen es 69 Jahre sein. Vorsicht: Einen Bart, einen Orden oder ein Papier haben auch andere. Bei jedem Bild muss alles stimmen."
     ]
    },
    {
@@ -1477,7 +1583,19 @@ window.TEXT2 = {
    {
     "wer": "Letzte Frage",
     "text": [
-     "Ein Bürgermeister fehlt noch in der Kette, der älteste. Er legt die Hand auf sein eigenes Buch. Wie heißt es?"
+     "Ein Bürgermeister fehlt noch in der Kette, der älteste. Sucht das Gemälde. Sein Buch liegt bei ihm, der Titel steht senkrecht auf dem Einband, und der Rahmen schneidet ihn an. Welche Buchstaben fehlen?"
+    ]
+   },
+   {
+    "wer": "Titel mit Lücken (leicht)",
+    "text": [
+     "D_ R_ ME_A__I_A"
+    ]
+   },
+   {
+    "wer": "Titel mit Lücken (Profi)",
+    "text": [
+     "D_ R_ M________"
     ]
    },
    {
@@ -1487,9 +1605,15 @@ window.TEXT2 = {
     ]
    },
    {
+    "wer": "Hinweis",
+    "text": [
+     "Es ist sein berühmtestes Buch über den Bergbau. Auf Deutsch heißt der Titel: Von den Metallen."
+    ]
+   },
+   {
     "wer": "Falsche Eingabe",
     "text": [
-     "Schaut unter seine Hand. Der Titel ist lateinisch."
+     "So hieß es nicht. Der Titel ist lateinisch, und es geht darin um Metall."
     ]
    },
    {
@@ -1626,13 +1750,13 @@ window.TEXT2 = {
     "wer": "Carlowitz",
     "text": [
      "Zwei aus eurem eigenen Rat! Und ein ehrlicher Mann soll dafür büßen.",
-     "Hört gut zu. Im Haus wird nicht gerannt. Geht ruhig die Treppe hinunter und hinaus auf den Platz, zur großen Figur des Roland. Erst dort beginnt die Zeit zu laufen."
+     "Hört gut zu. Im Haus wird nicht gerannt. Geht ruhig die Treppe hinunter und hinaus auf den Platz, zur Ecke des Rathauses, an der hoch oben der Ritter Roland steht. Stellt euch direkt unter ihn. Erst dort beginnt die Zeit zu laufen."
     ]
    },
    {
     "wer": "Button",
     "text": [
-     "Wir stehen am Roland"
+     "Wir stehen unter dem Roland"
     ]
    }
   ]
@@ -1643,7 +1767,7 @@ window.TEXT2 = {
    {
     "wer": "Carlowitz",
     "text": [
-     "Seht ihr, wohin Roland blickt? Dort entlang! Lauft bis zu der Ecke, auf die er schaut, der Ecke des früheren Kaufhofs, und dann weiter zum Roten Turm. Es sind 300 Meter. Ihr habt **zwei Minuten**."
+     "Seht ihr, wohin Roland blickt? Dort entlang! Lauft bis zu der Ecke, auf die er schaut, der Ecke des früheren Kaufhofs, und dann weiter zum Roten Turm. Es sind 300 Meter. Ihr habt **eineinhalb Minuten**."
     ]
    },
    {
@@ -1662,9 +1786,9 @@ window.TEXT2 = {
     "wer": "Während des Laufs",
     "text": [],
     "liste": [
-     "**Nach 30 Sekunden:** „Der Richter setzt seine Brille auf.“",
-     "**Nach 60 Sekunden:** „Noch eine Minute! Der Richter liest die Anklage vor.“",
-     "**Nach 90 Sekunden:** „Noch dreißig Sekunden! Der Türmer greift zum Glockenseil!“",
+     "**Nach 30 Sekunden:** „Noch eine Minute! Der Richter setzt seine Brille auf.“",
+     "**Nach 60 Sekunden:** „Noch dreißig Sekunden! Der Richter liest die Anklage vor.“",
+     "**Nach 75 Sekunden:** „Noch fünfzehn Sekunden! Der Türmer greift zum Glockenseil!“",
      "**Die letzten 10 Sekunden:** Countdown mit Glockenschlägen"
     ]
    },
@@ -1700,13 +1824,19 @@ window.TEXT2 = {
    {
     "wer": "Aufgabe (Bildschirm)",
     "text": [
-     "Messt die Höhe des Roten Turms."
+     "Messt die Höhe des Roten Turms dreimal. Das Handy bildet daraus den Mittelwert. Gemessen wird bis zur obersten Kante des Dachs. Die Kugel und die Wetterfahne darüber zählen nicht mit."
     ],
     "liste": [
-     "Stellt euch an die Mauer des Turms. Geht mit großen, gleichmäßigen Schritten geradeaus von ihm weg, mindestens 25 Schritte. Ein großer Schritt ist etwa ein Meter lang. Gebt die Zahl ein.",
-     "Bleibt stehen. Haltet das Handy vor euer Auge und peilt an der langen Kante entlang die Spitze des Turms an.",
-     "Tippt auf „Messen“ und haltet drei Sekunden still. Das Handy zeigt euch den Winkel.",
-     "Gebt ein, wie groß die Person ist, die gemessen hat. Das Handy rechnet daraus die Höhe aus."
+     "Stellt euch mitten vor eine Wand des Turms. Geht mit großen, gleichmäßigen Schritten geradeaus von ihr weg, mindestens 25 Schritte. Ein großer Schritt ist etwa ein Meter lang. Gebt die Zahl ein.",
+     "Gebt ein, wie groß die Person ist, die misst.",
+     "Haltet das Handy hochkant vor euer Auge und peilt an der langen Kante entlang die oberste Dachkante an.",
+     "Tippt auf „Messen“ und haltet drei Sekunden still. Wiederholt das, bis ihr drei Messungen habt. Am besten misst jedes Mal jemand anderes."
+    ]
+   },
+   {
+    "wer": "Profi",
+    "text": [
+     "Mindestens fünfundzwanzig große Schritte von seiner Wand, dann peilt an der langen Kante eures Geräts entlang. Zielt dorthin, wo das Dach endet, nicht auf Kugel und Fahne. Die Strecke, der Winkel und die Höhe eures Auges: Mehr braucht ein Vermesser nicht. Messt dreimal, und glaubt der Mitte."
     ]
    },
    {
@@ -1718,37 +1848,37 @@ window.TEXT2 = {
    {
     "wer": "Hinweis 1",
     "text": [
-     "Messt dreimal und nehmt den mittleren Wert. So hätte es Agricola gemacht."
+     "Bleibt für alle drei Messungen an derselben Stelle stehen, dann müsst ihr nur einmal Schritte zählen."
     ]
    },
    {
     "wer": "Hinweis 2",
     "text": [
-     "Steht ihr zu nah am Turm, wird es ungenau. Geht weiter weg, bis ihr die Spitze bequem seht."
+     "Steht ihr zu nah am Turm, wird es ungenau. Geht weiter weg, bis ihr die Dachkante bequem seht."
     ]
    },
    {
     "wer": "Hinweis 3",
     "text": [
-     "Prüft eure Schritte. Ist ein Schritt bei euch wirklich einen Meter lang? Der Turm ist höher als 30 und niedriger als 40 Meter."
+     "Prüft eure Schritte. Ist ein Schritt bei euch wirklich einen Meter lang? Eine Messung zwischen 22 und 40 Metern lässt der Richter gelten."
     ]
    },
    {
-    "wer": "Ergebnis zu niedrig (unter 30 m)",
+    "wer": "Ergebnis zu niedrig (Mittelwert unter 22 m)",
     "text": [
-     "[Zahl] Meter? Dann wäre der Turm geschrumpft. Messt noch einmal."
+     "Im Mittel [Zahl] Meter? Dann wäre der Turm geschrumpft. Messt noch einmal."
     ]
    },
    {
     "wer": "Ergebnis zu hoch (über 40 m)",
     "text": [
-     "[Zahl] Meter? Das wäre ein Riese. Waren eure Schritte vielleicht kürzer als ein Meter?"
+     "Im Mittel [Zahl] Meter? Das wäre ein Riese. Waren eure Schritte vielleicht kürzer als ein Meter?"
     ]
    },
    {
     "wer": "Lösung",
     "text": [
-     "35 m, angenommen werden 30 bis 40 m"
+     "Angenommen wird ein Mittelwert zwischen 22 und 40 m"
     ]
    },
    {
@@ -1758,7 +1888,7 @@ window.TEXT2 = {
    {
     "wer": "Carlowitz (an den Richter)",
     "text": [
-     "Hohes Gericht! Dieses Team hat gemessen: rund 35 Meter. Eine frisch gefällte Fichte von dieser Höhe wiegt etwa drei Tonnen. Wenn jeder Mann fünfzig Kilogramm trägt, braucht man dafür sechzig Männer!",
+     "Hohes Gericht! Dieses Team hat dreimal gemessen: rund [Höhe] Meter. Eine frisch gefällte Fichte von dieser Höhe wiegt ein bis drei Tonnen. Wenn jeder Mann fünfzig Kilogramm trägt, braucht man dafür zwanzig bis sechzig Männer!",
      "Entweder ist Caspar Röder der stärkste Mensch der Welt, oder zwei ehrenwerte Ratsherren haben gelogen."
     ]
    },
@@ -1790,7 +1920,7 @@ window.TEXT2 = {
    {
     "wer": "Carlowitz",
     "text": [
-     "1466, so steht es in den Akten, wird dieser Turm zum ersten Mal erwähnt. Das ist euer letztes Jahr. Und euer letzter Buchstabe."
+     "1466 wird dieser Turm in den Akten zum ersten Mal erwähnt. Und hier ist euer letzter Buchstabe."
     ]
    },
    {
@@ -1802,7 +1932,7 @@ window.TEXT2 = {
    {
     "wer": "Info-Karte",
     "text": [
-     "Der Rote Turm diente lange als Gefängnis. Nach der Überlieferung saß hier auch der Wildschütz Karl Stülpner, der bekannteste Wilderer des Erzgebirges. Caspar Röder, seine Frau Anna und der Prozess sind erfunden."
+     "Der Rote Turm diente lange als Gefängnis. Seine Höhe wird meist mit 35 Metern angegeben. Bis zu welchem Punkt damals gemessen wurde, steht nicht dabei. Nach der Überlieferung saß hier auch der Wildschütz Karl Stülpner, der bekannteste Wilderer des Erzgebirges. Caspar Röder, seine Frau Anna und der Prozess sind erfunden."
     ]
    }
   ]
@@ -1910,7 +2040,7 @@ window.TEXT2 = {
   "titel": "Teil 1: Das Treffen im Pflaster",
   "teile": [
    {
-    "wer": "Erzähler",
+    "wer": "Erzähler (nur leicht)",
     "text": [
      "Am Fuß des Roten Turms, im Wallweg, liegen Metallplatten im Boden. Jede trägt den Namen eines Menschen, der für Chemnitz wichtig war."
     ]
@@ -1919,6 +2049,12 @@ window.TEXT2 = {
     "wer": "Aufgabe (Bildschirm)",
     "text": [
      "Sucht die Platten von Georgius Agricola und Hans Carl von Carlowitz. Wie viele Jahre liegen zwischen dem Tod des einen und der Geburt des anderen?"
+    ]
+   },
+   {
+    "wer": "Carlowitz (nur Profi)",
+    "text": [
+     "Er ging, bevor ich kam. Sucht uns beide im Wallweg zu euren Füßen und zählt die Jahre, die zwischen uns liegen."
     ]
    },
    {
@@ -1999,13 +2135,19 @@ window.TEXT2 = {
    {
     "wer": "Aufgabe (Bildschirm)",
     "text": [
-     "Ordnet eure sieben Blätter nach dem Alter, vom ältesten zum jüngsten."
+     "Ordnet eure sieben Blätter nach dem Alter, vom ältesten zum jüngsten. Auf jedem steht, wovon es erzählt. Die Jahre dazu findet ihr, wenn ihr ganz oben auf eure Buchstaben tippt."
+    ]
+   },
+   {
+    "wer": "Profi",
+    "text": [
+     "Sieben Blätter, sieben Schichten. Was lag zuerst im Boden?"
     ]
    },
    {
     "wer": "Die Blätter in Fundreihenfolge",
     "text": [
-     "U 1264 · W vor vielen vielen Jahren · E 1555 · N 1912 · Z 1496 · L 1911 · R 1466"
+     "U Die Johanniskirche wird zum ersten Mal erwähnt · W Ein Vulkan begräbt einen Wald · E Agricola stirbt · N Vier Figuren kommen an die Jakobikirche · Z Der Bau des Alten Rathauses beginnt · L Der Brunnen im Neuen Rathaus bekommt seine Inschrift · R Der Rote Turm wird zum ersten Mal erwähnt"
     ]
    },
    {
@@ -2017,13 +2159,13 @@ window.TEXT2 = {
    {
     "wer": "Hinweis 2",
     "text": [
-     "Nach dem W kommt das Jahr 1264."
+     "Nach dem Vulkan kommt die Johanniskirche. Sie wurde 1264 zum ersten Mal erwähnt."
     ]
    },
    {
     "wer": "Hinweis 3",
     "text": [
-     "Achtet auf die letzten beiden. Zwischen ihnen liegt nur ein einziges Jahr."
+     "Roter Turm 1466, Altes Rathaus 1496, Agricolas Tod 1555. Die letzten beiden trennt nur ein Jahr: Zuerst kam der Brunnen, dann kamen die Figuren."
     ]
    },
    {
@@ -2238,7 +2380,7 @@ window.TEXT2 = {
     "wer": "",
     "text": [],
     "liste": [
-     "**Der Wald lag einmal unter 25:** „In der Kurve gibt es ein tiefes Tal. Ihr erinnert euch: So teuer war Holz nie wieder.“",
+     "**Der Wald war einmal fast verschwunden:** „In der Kurve gibt es ein tiefes Tal. Ihr erinnert euch: So teuer war Holz nie wieder.“",
      "**Röder rechtzeitig gerettet:** „Caspar Röder ist noch lange Förster geblieben. Seinen ersten Baum hat er nach eurem Team benannt: die [Teamname]-Fichte.“",
      "**Röder zu spät erreicht:** „Caspar Röder kam frei. Aber das Urteil hängt gerahmt in seiner Stube, damit niemand vergisst, wie knapp es war.“"
     ]
@@ -2269,20 +2411,13 @@ window.TEXT2 = {
    {
     "wer": "Carlowitz",
     "text": [
-     "Wie viel Wald ist Silber wert? Darauf steht auch im dreizehnten Buch keine Antwort. Jeder Rat muss sie neu geben. Auch eurer.",
-     "Eine Frage habe ich noch, bevor die Kerze ausgeht. Ihr heizt kaum noch mit Holz, sagt ihr. Aber irgendetwas verbraucht auch ihr schneller, als es nachwächst. **Was ist heute euer Holz?**"
-    ]
-   },
-   {
-    "wer": "Eingabe",
-    "text": [
-     "Ein Wort oder ein Satz. Die Antwort erscheint auf der Urkunde."
+     "Wie viel Wald ist Silber wert? Darauf steht auch im dreizehnten Buch keine Antwort. Jeder Rat muss sie neu geben. Auch eurer."
     ]
    },
    {
     "wer": "Carlowitz",
     "text": [
-     "Das schreibe ich auf die letzte Seite. Dann ist das Buch vollständig.",
+     "Euren letzten Satz schreibe ich auf die leere Seite. Dann ist das Buch vollständig.",
      "Eins noch: Agricola wollte, dass jedes Blatt weitergegeben wird. Jetzt seid ihr an der Reihe. Glück auf, [Teamname]!"
     ]
    }
@@ -2301,8 +2436,13 @@ window.TEXT2 = {
     "wer": "Text",
     "text": [
      "Das Team **[Teamname]** hat am [Datum] in Chemnitz alle sieben Blätter des dreizehnten Buches gefunden und den Förster Caspar Röder aus dem Roten Turm befreit.",
-     "Unter seinem Rat stand es im Jahr 1712 so um die Stadt: Wald [Zahl], Wohlstand [Zahl], Ansehen [Zahl]. Sein Chemnitz heißt: [Name des Endes].",
-     "Auf die Frage, was heute unser Holz ist, antwortete das Team: [Antwort]."
+     "Unter seinem Rat stand es im Jahr 1712 so um die Stadt: Wald [Zahl], Wohlstand [Zahl], Ansehen [Zahl]. Sein Chemnitz heißt: [Name des Endes]."
+    ]
+   },
+   {
+    "wer": "Text nach Sturz oder Abwahl",
+    "text": [
+     "Sein Rat regierte bis zum Jahr [Jahr], dann wurde er [gestürzt/abgewählt]. Sein Ende heißt: [Name des Endes]."
     ]
    },
    {
@@ -2363,7 +2503,7 @@ window.TEXT2 = {
     "text": [],
     "liste": [
      "**Neues Blatt:** „Blatt [Zahl] von 7 gefunden.“",
-     "**Sammlung:** „Eure Blätter. Merkt euch Buchstaben und Jahre, ihr braucht sie am Ende.“"
+     "**Sammlung:** „Eure Blätter. Jedes erzählt von einem anderen Ereignis.“"
     ]
    },
    {
@@ -2372,7 +2512,6 @@ window.TEXT2 = {
     "liste": [
      "**Vor der Wahl:** „Seid ihr euch einig? Diese Entscheidung könnt ihr nicht zurücknehmen.“ Buttons: So beschließen wir es · Noch einmal reden",
      "**Spätfolge:** „Erinnert ihr euch an euren letzten Beschluss? Inzwischen ist Folgendes geschehen.“",
-     "**Wald unter 25:** „Holznot! Der Wald ist fast verschwunden, jedes Scheit kommt teuer von weit her. Wohlstand −8.“",
      "**Wald bei 0:** „Der letzte Baum ist gefallen. Von allein kommt hier nichts mehr zurück.“"
     ]
    },
@@ -2386,6 +2525,194 @@ window.TEXT2 = {
      "**Kein Neigungssensor:** „Dieses Handy kann keine Winkel messen. Nehmt ein anderes aus dem Team.“",
      "**Spiel unterbrochen:** „Willkommen zurück! Ihr wart bei Station [Zahl].“ Buttons: Weiterspielen · Neu beginnen",
      "**Zu spät am Tag:** „Das Neue Rathaus schließt bald. Vielleicht schafft ihr heute nicht alle Stationen. Wollt ihr trotzdem starten?“"
+    ]
+   }
+  ]
+ },
+ "forst": {
+  "titel": "Der Wald wird knapp",
+  "teile": [
+   {
+    "wer": "Erzähler",
+    "text": [
+     "Holznot! Im Ratswald stehen mehr Stümpfe als Bäume. Jedes Scheit kommt von weit her."
+    ]
+   },
+   {
+    "wer": "Carlowitz",
+    "text": [
+     "Ein Wald kann sich nur selbst heilen, solange noch genug von ihm da ist. Ihr könnt ihm helfen, aber das kostet. Von jetzt an müsst ihr das an jeder Station neu entscheiden."
+    ]
+   },
+   {
+    "wer": "Später",
+    "text": [
+     "Wieder steht ihr am Rand des Ratswalds. Helft ihr ihm diesmal, oder lasst ihr ihn, wie er ist?"
+    ]
+   },
+   {
+    "wer": "Antworten",
+    "text": [],
+    "liste": [
+     "Wir lassen teuer aufforsten.",
+     "Wir lassen den Wald, wie er ist."
+    ]
+   },
+   {
+    "wer": "Aufforsten",
+    "text": [
+     "Ihr zahlt Zäune, Setzlinge und Wächter. Viel zu sehen ist davon noch nicht."
+    ]
+   },
+   {
+    "wer": "Lassen",
+    "text": [
+     "Die Kasse bleibt zu. Zwischen den Stümpfen wächst Gras, und das Vieh frisst jeden jungen Trieb."
+    ]
+   }
+  ]
+ },
+ "unruhe": {
+  "titel": "Warnungen",
+  "teile": [
+   {
+    "wer": "Wohlstand",
+    "text": [
+     "Auf dem Markt stehen Leute in Gruppen und verstummen, wenn ein Ratsherr vorbeigeht. Nachts fliegt ein Stein durch das Rathausfenster. Die Kasse wird leer, und das Volk wird unruhig."
+    ]
+   },
+   {
+    "wer": "Ansehen",
+    "text": [
+     "In den Wirtshäusern geht ein Gerücht um: Dieser Rat soll abgewählt werden. Man nennt schon die Namen der Nachfolger."
+    ]
+   },
+   {
+    "wer": "Weiter Wohlstand",
+    "text": [
+     "Die Kasse ist noch immer fast leer. Auf dem Markt gärt es."
+    ]
+   },
+   {
+    "wer": "Weiter Ansehen",
+    "text": [
+     "Das Gerücht über eure Abwahl hält sich hartnäckig."
+    ]
+   }
+  ]
+ },
+ "gestuerzt": {
+  "titel": "Der Rat ist gestürzt",
+  "teile": [
+   {
+    "wer": "Erzähler",
+    "text": [
+     "Die Kasse ist leer. Am Morgen ziehen Handwerker, Weber und Tagelöhner vor das Rathaus, und diesmal bleiben sie nicht draußen. Am Abend sitzen andere auf euren Stühlen."
+    ]
+   }
+  ]
+ },
+ "abgewaehlt": {
+  "titel": "Der Rat ist abgewählt",
+  "teile": [
+   {
+    "wer": "Erzähler",
+    "text": [
+     "Die Bürger stimmen ab. Es dauert nicht lange. Keine Hand hebt sich mehr für euch. Ihr legt die Schlüssel der Stadt auf den Tisch und geht durch die Hintertür."
+    ]
+   }
+  ]
+ },
+ "ohneamt": {
+  "titel": "Nach Sturz oder Abwahl",
+  "teile": [
+   {
+    "wer": "Carlowitz",
+    "text": [
+     "Ihr müsst nun nichts mehr entscheiden, ihr dürft es auch nicht mehr. Aber Agricolas Blätter sucht ihr weiter. Dafür braucht man kein Amt."
+    ]
+   },
+   {
+    "wer": "Neuer Rat",
+    "text": [
+     "Ihr steht vor der Tür und hört zu. Hättet ihr es anders gemacht?"
+    ]
+   },
+   {
+    "wer": "Der Zettel, Winter 1712",
+    "text": [
+     "Ihr seid nicht mehr im Rat, aber ihr seid die Einzigen, denen ich traue. Helft meinem Mann! Caspar Röder, der Förster, sitzt im Roten Turm. Man sagt, er habe Holz gestohlen. Das ist gelogen! Er hat zwei Ratsherren erwischt, die nachts Stämme aus dem Ratswald verkaufen. Heute wollte er die Namen nennen. Jetzt soll er verurteilt werden, bevor ihn jemand hört. Beim nächsten Glockenschlag. Bitte lauft!",
+     "Anna Röder"
+    ]
+   },
+   {
+    "wer": "Alarm",
+    "text": [
+     "Zwei aus dem neuen Rat! Und ein ehrlicher Mann soll dafür büßen."
+    ]
+   },
+   {
+    "wer": "Zu spät",
+    "text": [
+     "Die Glocke schlägt. Der Richter hat das Urteil schon unterschrieben, die Tinte ist noch nass. Aber noch ist Röder hier. Beweist seine Unschuld, dann muss man das Urteil zerreißen!"
+    ]
+   },
+   {
+    "wer": "Letzter Satz",
+    "text": [
+     "Gebt mir die Feder. Ich habe den Satz fast fertig, nur ein Wort fehlt. Ihr habt über den Wald entschieden, solange man euch ließ. Helft mir!"
+    ]
+   },
+   {
+    "wer": "Bilanz",
+    "text": [
+     "Euer Rat tagt nicht mehr. Dies habt ihr aus Chemnitz gemacht, bis andere eure Stühle nahmen."
+    ]
+   }
+  ]
+ },
+ "ende_gestuerzt": {
+  "titel": "Ende 5: Der gestürzte Rat (Wohlstand fiel auf 15 oder tiefer)",
+  "teile": [
+   {
+    "wer": "Erzähler",
+    "text": [
+     "In der Chronik der Stadt füllt eure Zeit eine halbe Seite. Die letzte Zeile lautet: Da nahm das Volk die Schlüssel selbst."
+    ]
+   },
+   {
+    "wer": "Agricola",
+    "text": [
+     "Ihr habt vieles gut gemeint. Aber mit leerer Kasse hält man kein Dach dicht und keinen Frieden."
+    ]
+   },
+   {
+    "wer": "Carlowitz",
+    "text": [
+     "Und ein hungriges Volk pflanzt keine Bäume. Auch das gehört in mein Buch."
+    ]
+   }
+  ]
+ },
+ "ende_abgewaehlt": {
+  "titel": "Ende 6: Der abgewählte Rat (Ansehen fiel auf 15 oder tiefer)",
+  "teile": [
+   {
+    "wer": "Erzähler",
+    "text": [
+     "Eure Bildnisse hängen nicht im Rathaus. An ihrer Stelle ist ein heller Fleck an der Wand, den niemand überstreicht."
+    ]
+   },
+   {
+    "wer": "Agricola",
+    "text": [
+     "Ich war viermal Bürgermeister. Glaubt mir, man kann recht haben und trotzdem allein dastehen."
+    ]
+   },
+   {
+    "wer": "Carlowitz",
+    "text": [
+     "Wer den Wald über hundert Jahre bewahren will, braucht Menschen, die ihm hundert Jahre lang folgen. Das ist schwerer als jedes Rätsel."
     ]
    }
   ]

@@ -25,4 +25,4 @@ Ausgeliefert über GitHub Pages per HTTPS: https://michhauck.github.io/chemnitz-
 In Spiel 1 im Menü den Simulationsmodus einschalten. Dann ersetzen Test-Knöpfe GPS und Bewegung, und man kann zu jedem Kapitel springen.
 Der Spielstand wird im Browser gespeichert (`localStorage`), die Sensor-Grenzwerte teilen sich Spiel 1 und die Testversion.
 
-In Spiel 2 gibt es im Menü ebenfalls einen Simulationsmodus und Sprünge zu jeder Station. Der Knopf „Notiz“ sammelt Testnotizen mit Standort, die man am Ende teilen kann. Notizen und Fotos bleiben im Browser des Handys.
+In Spiel 2 gibt es im Menü ebenfalls einen Simulationsmodus und Sprünge zu jeder Station, außerdem den Wechsel zwischen den zwei Schwierigkeitsgraden (gewählt wird beim ersten Rätsel). Der Knopf „Notiz“ sammelt Testnotizen mit Standort, die man am Ende teilen kann. Notizen und Fotos bleiben im Browser des Handys.
