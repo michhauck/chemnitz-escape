@@ -2387,6 +2387,193 @@ window.TEXT2 = {
    }
   ]
  },
+ "quiz": {
+  "titel": "Was habt ihr erfahren?",
+  "teile": [
+   {
+    "wer": "Einleitung",
+    "text": [
+     "14 Fragen zur echten Geschichte. Wählt jeweils eine Antwort, dann erklären euch Agricola und Carlowitz, was stimmt."
+    ]
+   },
+   {
+    "wer": "Carlowitz",
+    "text": [
+     "Bevor die Kerze ausgeht, will ich wissen, was ihr euch gemerkt habt. Agricola prüft mit. Er war Lehrer, bevor er Arzt wurde, also nehmt euch in Acht."
+    ]
+   }
+  ],
+  "fragen": [
+   {
+    "ort": "Station 1 · Johanniskirche",
+    "frage": "Wo lag die Johanniskirche zu Agricolas Zeit?",
+    "antworten": [
+     "Vor den Mauern der Stadt",
+     "Direkt am Markt",
+     "Auf dem Schloßberg",
+     "Im Hof des Rathauses"
+    ],
+    "wer": "Carlowitz",
+    "text": "Sie lag draußen vor dem Johannistor. Schon 1264 wird sie zum ersten Mal erwähnt."
+   },
+   {
+    "ort": "Station 1 · Johanniskirche",
+    "frage": "Welchen Beruf übte Agricola in Chemnitz aus, wenn er nicht gerade Bürgermeister war?",
+    "antworten": [
+     "Stadtarzt",
+     "Pfarrer",
+     "Glockengießer",
+     "Tuchhändler"
+    ],
+    "wer": "Agricola",
+    "text": "Ich war der Stadtarzt. Steine und Bergwerke waren meine Leidenschaft, die Kranken waren mein Beruf."
+   },
+   {
+    "ort": "Station 2 · Versteinerter Wald",
+    "frage": "Wie wurde aus dem Wald unter Chemnitz Stein?",
+    "antworten": [
+     "Ein Vulkan begrub ihn, und Kieselsäure drang in das Holz ein",
+     "Ein Gletscher presste ihn zusammen",
+     "Ein Meer überspülte ihn mit Salz",
+     "Bergleute haben ihn aus Stein gehauen"
+    ],
+    "wer": "Agricola",
+    "text": "Vulkanasche deckte den Wald zu, und Kieselsäure machte das Holz zu Stein. Ich habe die versteinerten Bäume von Chemnitz 1546 als Erster beschrieben."
+   },
+   {
+    "ort": "Der Rat · 1557",
+    "frage": "Wohin rollten 1557 in nur einem Vierteljahr 5.377 Wagen aus dem Erzgebirge?",
+    "antworten": [
+     "Zu den Schmelzhütten in Freiberg",
+     "Zum Hafen von Hamburg",
+     "Zur Messe nach Leipzig",
+     "Zum Schloss in Dresden"
+    ],
+    "wer": "Carlowitz",
+    "text": "Nach Freiberg. Sie brachten Holzkohle, denn ohne sie schmilzt kein Erz. Diese Öfen kannte ich gut, sie waren nie satt."
+   },
+   {
+    "ort": "Station 3 · Agricola-Büste",
+    "frage": "Warum durfte Agricola nicht in Chemnitz begraben werden?",
+    "antworten": [
+     "Er war katholisch geblieben",
+     "Er hatte Schulden bei der Stadt",
+     "Er war kein Bürger der Stadt",
+     "Man fürchtete die Pest"
+    ],
+    "wer": "Agricola",
+    "text": "Ich war katholisch geblieben, die Stadt aber war evangelisch geworden. Viermal war ich ihr Bürgermeister, und dann war für mich kein Platz."
+   },
+   {
+    "ort": "Station 3 · Agricola-Büste",
+    "frage": "Was geschah mit Agricolas Hauptwerk „De re metallica“?",
+    "antworten": [
+     "Es erschien erst ein Jahr nach seinem Tod",
+     "Es wurde nie gedruckt",
+     "Es verbrannte im Dreißigjährigen Krieg",
+     "Er verkaufte es auf dem Chemnitzer Markt"
+    ],
+    "wer": "Agricola",
+    "text": "Es erschien 1556, und ich starb im November 1555. Zwölf Bücher über den Bergbau, und ich habe sie nie fertig gedruckt gesehen."
+   },
+   {
+    "ort": "Station 4 · Jakobikirche",
+    "frage": "Wo liegt Agricola begraben?",
+    "antworten": [
+     "Im Dom zu Zeitz",
+     "In der Jakobikirche",
+     "Im Freiberger Dom",
+     "Am Roten Turm"
+    ],
+    "wer": "Carlowitz",
+    "text": "In Zeitz, mehr als fünfzig Kilometer von hier. Im Pflaster am Roten Turm liegt nur eine Platte mit seinem Namen."
+   },
+   {
+    "ort": "Station 5 · Altes Rathaus",
+    "frage": "Woher stammt das Portal am Turm des Alten Rathauses?",
+    "antworten": [
+     "Vom Haus eines Tuchhändlers",
+     "Aus dem Kloster auf dem Schloßberg",
+     "Aus der Johanniskirche",
+     "Es wurde für das Rathaus gemacht"
+    ],
+    "wer": "Carlowitz",
+    "text": "Es trägt die Jahreszahl 1559 und gehörte zum Haus eines Tuchhändlers. Erst 1910 kam es an das Rathaus."
+   },
+   {
+    "ort": "Station 5 · Altes Rathaus",
+    "frage": "Was antwortete Agricola denen, die dem Metall die Schuld an Kriegen gaben?",
+    "antworten": [
+     "Schuld sind die Menschen, die es missbrauchen",
+     "Man soll das Erz im Berg lassen",
+     "Nur Eisen ist gefährlich, Silber nicht",
+     "Kriege haben mit Metall nichts zu tun"
+    ],
+    "wer": "Agricola",
+    "text": "So steht es im ersten meiner zwölf Bücher: Nicht das Metall ist schuld, sondern der Mensch, der es missbraucht."
+   },
+   {
+    "ort": "Der Rat · 1645",
+    "frage": "Wie viele der 448 Häuser verlor Chemnitz im Dreißigjährigen Krieg?",
+    "antworten": [
+     "288",
+     "28",
+     "88",
+     "Alle 448"
+    ],
+    "wer": "Carlowitz",
+    "text": "288 Häuser, also fast zwei Drittel. In diese zerstörte Gegend wurde ich hineingeboren."
+   },
+   {
+    "ort": "Station 6 · Neues Rathaus",
+    "frage": "Wie oft war Agricola Bürgermeister von Chemnitz?",
+    "antworten": [
+     "Viermal",
+     "Einmal",
+     "Zehnmal",
+     "Nie, er war nur Ratsherr"
+    ],
+    "wer": "Agricola",
+    "text": "Viermal zwischen 1546 und 1554, jedes Mal für ein Jahr. Dazwischen saß ich als Ratsherr im Rat."
+   },
+   {
+    "ort": "Station 7 · Roter Turm",
+    "frage": "Wozu diente der Rote Turm lange Zeit?",
+    "antworten": [
+     "Als Gefängnis",
+     "Als Münzstätte",
+     "Als Getreidespeicher",
+     "Als Sternwarte"
+    ],
+    "wer": "Carlowitz",
+    "text": "Als Gefängnis. Man erzählt, dass auch der Wildschütz Karl Stülpner darin saß. Caspar Röder aber ist erfunden, genau wie sein Prozess."
+   },
+   {
+    "ort": "Finale · Carlowitz",
+    "frage": "Wo wurde Hans Carl von Carlowitz geboren?",
+    "antworten": [
+     "Auf Burg Rabenstein, die heute zu Chemnitz gehört",
+     "In einem Bergwerk bei Freiberg",
+     "Im Schloss zu Dresden",
+     "In Leipzig"
+    ],
+    "wer": "Carlowitz",
+    "text": "Auf Burg Rabenstein, 1645. Ihr könnt sie besuchen, sie gehört heute zu eurer Stadt."
+   },
+   {
+    "ort": "Finale · Carlowitz",
+    "frage": "Was forderte Carlowitz 1713 in seinem Buch „Sylvicultura oeconomica“?",
+    "antworten": [
+     "Den Wald so zu nutzen, dass er beständig Holz liefert",
+     "Den Bergbau ganz zu verbieten",
+     "Alle Wälder dem König zu schenken",
+     "Nur noch mit Torf zu heizen"
+    ],
+    "wer": "Carlowitz",
+    "text": "Eine „continuirliche, beständige und nachhaltende Nutzung“. Der Satz gilt als ein Ursprung eures Wortes Nachhaltigkeit."
+   }
+  ]
+ },
  "schluss": {
   "titel": "Schlusswort",
   "teile": [
