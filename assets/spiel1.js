@@ -28,7 +28,7 @@ for (const g in DEF) CFG[g] = Object.assign({}, DEF[g], CFG[g] || {});
 // ---------- Spielstand ----------
 const S0 = {step:'prolog', players:2, sim:false, got:0, k1:null, k3:null, k2hints:0, k2light:false,
   hacked:0, legs:0, turn:0, turnLog:[], wall:{}, score:null, points:null, defPct:null, firePct:null,
-  k7:[], quiz:{}, team:'', urkId:null};
+  k7:[], quiz:{}, quizSeed:0, team:'', urkId:null};
 let S = Object.assign({}, S0, load('chs1-state', {}));
 const keep = () => save('chs1-state', S);
 const LETTERS = 'CIVITAS';
@@ -238,13 +238,13 @@ Data anno dominice incarnationis MCXLIII, indictione VI, regnante Cunrado Romano
 <text font-family="Mea Culpa,cursive" font-size="12.5" fill="#f3b3a8" letter-spacing="1"><textPath href="#cc">+ SI' CVNRADI REGIS ROMANORVM +</textPath></text>
 <g stroke="#5e0a0c" stroke-width="3" fill="none" stroke-linecap="round"><path d="M62 112h36M66 112v-18h28v18"/><circle cx="80" cy="56" r="9"/><path d="M72 46l4-8 4 6 4-6 4 8"/><path d="M80 65v28M80 72l-16 10M80 72l14 8"/><path d="M62 82v-26"/><path d="M58 56l4-7 4 7"/><circle cx="96" cy="82" r="5"/></g></svg>
 </div></article></div>
-<div class="card"><div class="row"><button class="s" id="lamp">${S.k2light ? 'Streiflicht aus' : 'Streiflicht an'}</button></div>
+<div class="card"><div class="row"><button class="s" id="lamp" ${S.k2hints ? '' : 'hidden'}>${S.k2light ? 'Streiflicht aus' : 'Streiflicht an'}</button></div>
 <form id="f" class="row" style="margin-top:8px"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Lateinischer Wortlaut unter der Rasur" style="flex:1 1 240px"><button type="submit">Prüfen</button></form>
 <p class="msg" id="msg"></p>
 <details><summary><b>Wortliste Latein – Deutsch</b></summary><ul class="words">${K2W.map(([a, b]) => `<li><i>${a}</i> – ${b}</li>`).join('')}</ul></details>
-<details ${S.k2hints ? 'open' : ''}><summary><b>Hinweise</b></summary><div id="hints"></div><button class="s" id="more">Nächster Hinweis</button></details>
+<div id="hints"></div><button class="s" id="more"></button>
 <p class="mut" style="font-size:13px">Nachgestaltung für das Spiel. Echt sind Aussteller, Jahr, Ort Zeitz, Erzbischof Friedrich von Magdeburg als Zeuge, das gefälschte Siegel mit seiner Umschrift und die überschriebene Stelle „donec … possidendam“. Der übrige lateinische Text und der radierte Wortlaut darunter sind für das Rätsel erfunden.</p></div>`;
-  const hints = () => { $('#hints').innerHTML = c.hinweise.slice(0, S.k2hints).map(h => `<p class="hint">${esc(h)}</p>`).join(''); $('#more').hidden = S.k2hints >= c.hinweise.length; }; hints();
+  const hints = () => { $('#hints').innerHTML = c.hinweise.slice(0, S.k2hints).map(h => `<p class="hint">${esc(h)}</p>`).join(''); $('#more').hidden = S.k2hints >= c.hinweise.length; $('#more').textContent = S.k2hints ? 'Noch ein Hinweis' : 'Hilfe'; $('#lamp').hidden = !S.k2hints; }; hints();
   $('#more').onclick = () => { S.k2hints++; keep(); hints(); };
   $('#lamp').onclick = () => { S.k2light = !S.k2light; keep(); $('#urk').classList.toggle('light', S.k2light); $('#lamp').textContent = S.k2light ? 'Streiflicht aus' : 'Streiflicht an'; };
   $('#f').onsubmit = e => { e.preventDefault(); const v = $('#ans').value.toLowerCase().replace(/[^a-z]/g, ''); const d = lev(v, 'etheredibuseiusinperpetuumtenendam'); const m = $('#msg');
@@ -419,12 +419,12 @@ R.k4e = () => { const c = T.k4;
 // Kapitel 5: Verteidigung
 const thrTr = SwingTracker();
 R.k5 = () => { const c = T.k5;
-  $('#app').innerHTML = head(c) + pic('merian', 'dark') + erz(c.erz) + say(c.kilian, 'alt') + `<button data-next>Zum Turm</button>`; };
+  $('#app').innerHTML = head(c) + pic('merian', 'dark') + erz(c.erz) + say(c.kilian, 'alt') + `<button data-next>Zur Stadtmitte</button>`; };
 R.k5p = () => { const c = T.k5, ct = CFG.thr;
   $('#app').innerHTML = head(c) + `<div class="card"><h2>1. Signale lernen</h2><p>${esc(c.signale)}</p>
   ${['N','O','S','W'].map(k => `<div class="row"><button class="s" data-mel="${k}" style="min-width:230px">${MEL[k].name}</button><span class="mut">${MEL[k].desc}</span></div>`).join('')}</div>
   <div class="card"><h2>2. Steine werfen üben</h2>${say([c.werfen], 'alt')}<button class="s" id="pr">Üben starten</button><div id="prb"></div></div>
-  <div class="card"><h2>3. Angriff</h2>${say([c.start], 'alt')}<p class="mut">Stellt euch an euren Turm (Startpunkt) auf einem offenen Platz mit mindestens 40 m Platz in alle Richtungen. ${CFG.def.rounds} Angriffe, jede Richtung mindestens einmal.</p><button id="go">Start</button></div>`;
+  <div class="card"><h2>3. Angriff</h2>${say([c.start], 'alt')}<p class="mut">Stellt euch in die Stadtmitte (Startpunkt), auf einen offenen Platz mit mindestens 40 m Platz in alle Richtungen. ${CFG.def.rounds} Angriffe, jede Richtung mindestens einmal.</p><button id="go">Start</button></div>`;
   $$('[data-mel]').forEach(b => b.onclick = () => play(MEL[b.dataset.mel].notes));
   $('#pr').onclick = async () => { if (!S.sim && !Sens.on && !(await Sens.ask())) return; const from = thrTr.list.length; clean();
     if (!S.sim) cleanup.push(Sens.sub(d => thrTr.feed(d, ct)));
@@ -439,7 +439,7 @@ async function defRun() { clean(); const c = CFG.def, ct = CFG.thr; wake();
   const order = seq(Math.max(4, c.rounds)); let o = null, round = 0, st = '', cur = null, need = 0, from = 0, t0 = 0;
   $('#app').innerHTML = `<h1>Angriff!</h1><div class="card" id="box"></div>`;
   const box = $('#box');
-  if (!S.sim) { box.innerHTML = '<p>Startpunkt am Turm wird bestimmt … still stehen.</p>'; o = await origin(CFG.gps.avg); if (!o) { box.innerHTML = '<p class="bad">Kein GPS-Signal. Draußen erneut versuchen.</p><button data-go="k5p">Zurück</button>'; return; } }
+  if (!S.sim) { box.innerHTML = '<p>Startpunkt in der Stadtmitte wird bestimmt … still stehen.</p>'; o = await origin(CFG.gps.avg); if (!o) { box.innerHTML = '<p class="bad">Kein GPS-Signal. Draußen erneut versuchen.</p><button data-go="k5p">Zurück</button>'; return; } }
   t0 = performance.now();
   if (!S.sim) { cleanup.push(Geo.sub(f => { if (f.acc > CFG.gps.maxAcc) return; cur = rel(o, f); step(); })); cleanup.push(Sens.sub(d => { if (st === 'throw') { const sw = thrTr.feed(d, ct); if (sw) step(); } })); }
   function startRound() { const m = MEL[order[round]]; st = 'run'; cur = null; draw(); play(m.notes); }
@@ -458,7 +458,7 @@ async function defRun() { clean(); const c = CFG.def, ct = CFG.thr; wake();
     if ($('#tw')) $('#tw').onclick = () => { thrTr.list.push({s:thrTr.fastDir(), arc:110, peak:600}); step(); };
     tick(); }
   function tick() { const m = MEL[order[round]]; if (!m) return; const el = (performance.now() - t0) / 1000; if ($('#tm')) $('#tm').textContent = fmt(el);
-    if ($('#dbg')) $('#dbg').textContent = cur ? (st === 'back' ? `Entfernung zum Turm: ${cur.d.toFixed(0)} m` : `Entfernung vom Turm: ${cur.d.toFixed(0)} m`) : '';
+    if ($('#dbg')) $('#dbg').textContent = cur ? (st === 'back' ? `Entfernung zur Stadtmitte: ${cur.d.toFixed(0)} m` : `Entfernung von der Stadtmitte: ${cur.d.toFixed(0)} m`) : '';
     if ($('#cnt')) $('#cnt').textContent = `${thrTr.valid(ct, from).length} / ${need}`;
     if ($('#mt')) $('#mt').style.width = Math.min(100, thrTr.liveArc() / 1.5) + '%';
     if ($('#nx')) $('#nx').disabled = !(S.sim || !cur || cur.d <= c.home); }
@@ -555,23 +555,28 @@ R.fin = () => { const c = T.finale;
     else { $('#msg').className = 'msg no'; $('#msg').textContent = '„' + c.falsch + '“'; vib(200); } };
 };
 R.epi = () => { const c = T.epilog;
-  $('#app').innerHTML = `<div class="kicker">Epilog</div><h1>Wer war Kilian?</h1><figure class="pic duo" style="background-image:linear-gradient(rgba(243,234,215,.45),rgba(243,234,215,.45)),url(assets/img/aster-1789.jpg)"><img src="assets/img/kilian-alt.webp" alt="Kilian als alter Mann mit Stab und einer Rolle Leinen"><figcaption>Kilian · Hintergrund: Aster 1789</figcaption></figure>` + say(c.kilian, 'alt') + `<button data-next>Wahr oder erfunden?</button>`; };
+  $('#app').innerHTML = `<div class="kicker">Epilog</div><h1>Wer war Kilian?</h1><figure class="pic duo" style="background-image:linear-gradient(rgba(243,234,215,.45),rgba(243,234,215,.45)),url(assets/img/aster-1789.jpg)"><img src="assets/img/kilian-alt.webp" alt="Kilian als alter Mann mit Stab und einer Rolle Leinen"><figcaption>Kilian · Hintergrund: Aster 1789</figcaption></figure>` + say(c.kilian, 'alt') + `<button data-next>Zum Quiz</button>`; };
+const quizRight = () => T.epilog.quiz.filter((q, i) => S.quiz[i] === 0).length;
+function quizPerm(i) { let r = (S.quizSeed * 31 + i * 7919) % 233280; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const a = [0, 1, 2, 3]; for (let j = a.length - 1; j > 0; j--) { const k = Math.floor(rnd() * (j + 1)); [a[j], a[k]] = [a[k], a[j]]; } return a; }
 R.quiz = () => { const Q = T.epilog.quiz;
-  const draw = () => { const ans = S.quiz, n = Object.keys(ans).length, right = Q.filter((q, i) => ans[i] === q.w).length;
-    $('#app').innerHTML = `<div class="kicker">Epilog</div><h1>Wahr oder erfunden?</h1><p>Ratet zuerst, dann löst Kilian auf.</p><div class="quiz">${Q.map((q, i) => { const a = ans[i];
-      return `<div class="q ${a == null ? '' : a === q.w ? 'right' : 'wrong'}"><div class="a">${i + 1}. ${esc(q.a)}</div>${a == null ? `<div class="row" style="margin-top:6px"><button class="s" data-q="${i}" data-v="1">Wahr</button><button class="s" data-q="${i}" data-v="0">Erfunden</button></div>`
-        : `<p class="${a === q.w ? 'ok' : 'bad'}">${a === q.w ? 'Richtig geraten!' : 'Daneben!'}</p>${q.kilian ? say([q.kilian], 'alt') : `<p>${esc(q.l)}</p>`}`}</div>`; }).join('')}</div>
-    ${n === Q.length ? `<div class="card" style="text-align:center"><div class="mid">${right} von ${Q.length} richtig</div></div><button data-next>Weiter</button>` : ''}`;
-    $$('[data-q]').forEach(b => b.onclick = () => { S.quiz[b.dataset.q] = b.dataset.v === '1'; keep(); const y = scrollY; draw(); scrollTo(0, y); }); };
+  if (!S.quiz || Object.values(S.quiz).some(v => typeof v !== 'number')) S.quiz = {};
+  if (!S.quizSeed) S.quizSeed = 1 + Math.floor(Math.random() * 100000); keep();
+  const draw = () => { const ans = S.quiz, n = Object.keys(ans).length;
+    $('#app').innerHTML = `<div class="kicker">Epilog</div><h1>Was habt ihr erlebt?</h1><p>${Q.length} Fragen zur echten Geschichte von Chemnitz. Wählt jeweils eine Antwort, dann erklärt Kilian, was stimmt.</p><div class="quiz">${Q.map((q, i) => { const a = ans[i];
+      return `<div class="q ${a == null ? '' : a === 0 ? 'right' : 'wrong'}"><div class="mut" style="font-size:13px">${esc(q.k)}</div><div class="a">${i + 1}. ${esc(q.f)}</div>${a == null ? `<div class="opts">${quizPerm(i).map(j => `<button class="s" data-q="${i}" data-v="${j}">${esc(q.o[j])}</button>`).join('')}</div>`
+        : `<p class="${a === 0 ? 'ok' : 'bad'}">${a === 0 ? 'Richtig!' : 'Leider falsch. Ihr habt „' + esc(q.o[a]) + '“ gewählt.'}</p>${say([q.kilian || q.l], 'alt')}`}</div>`; }).join('')}</div>
+    ${n === Q.length ? `<div class="card" style="text-align:center"><div class="mid">${quizRight()} von ${Q.length} richtig</div></div><button data-next>Weiter</button>` : ''}`;
+    $$('[data-q]').forEach(b => b.onclick = () => { S.quiz[b.dataset.q] = +b.dataset.v; keep(); const y = scrollY; draw(); scrollTo(0, y); }); };
   draw(); };
 R.bye = () => { $('#app').innerHTML = `<div class="kicker">Epilog</div><h1>Abschied</h1>` + pic('dilich', '', '50% 50%') + say(T.epilog.abschied, 'alt') + `<button data-next>Zur Urkunde</button>`; };
-R.urk = () => { const Q = T.epilog.quiz, quiz = Q.filter((q, i) => S.quiz[i] === q.w).length;
+R.urk = () => { const Q = T.epilog.quiz, quiz = quizRight();
   const show = u => { $('#app').innerHTML = `<h1>Eure Urkunde</h1>` + Urkunden.html(u) + `<div class="row" style="justify-content:center;margin-top:18px"><button id="pr">Urkunde drucken</button><button class="s" id="again">Noch einmal spielen</button><a class="btn s" href="urkunden.html">Meine Urkunden</a><a class="btn s" href="index.html">Startseite</a></div>`;
     $('#pr').onclick = () => print(); $('#again').onclick = () => { if (confirm('Neues Spiel beginnen? Der jetzige Spielstand wird gelöscht, die Urkunde bleibt erhalten.')) restart(); }; };
   const u = S.urkId && Urkunden.list().find(x => x.id === S.urkId); if (u) return show(u);
   $('#app').innerHTML = `<h1>Eure Urkunde</h1><div class="card"><label for="tn"><b>Wie heißt euer Team?</b></label><form id="f" class="row" style="margin-top:8px"><input id="tn" maxlength="60" value="${esc(S.team)}" placeholder="z. B. Die Bleichmeister" style="flex:1 1 220px"><button type="submit">Urkunde ausstellen</button></form></div>`;
   $('#f').onsubmit = e => { e.preventDefault(); const team = $('#tn').value.trim(); if (!team) { toast('Bitte einen Teamnamen eingeben.'); return; }
-    S.team = team; const nu = Urkunden.add({spiel:1, team, date:new Date().toISOString(), points:S.points ?? 0, defPct:S.defPct ?? 0, firePct:S.firePct ?? 0, quiz}); S.urkId = nu.id; keep(); fanfare(); show(nu); };
+    S.team = team; const nu = Urkunden.add({spiel:1, team, date:new Date().toISOString(), points:S.points ?? 0, defPct:S.defPct ?? 0, firePct:S.firePct ?? 0, quiz, quizN:Q.length}); S.urkId = nu.id; keep(); fanfare(); show(nu); };
 };
 
 // ---------- Menü ----------
