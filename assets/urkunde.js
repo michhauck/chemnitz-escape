@@ -31,7 +31,8 @@ ${u.quiz != null ? `<p class="mut">Im Rätsel „Wahr oder erfunden?“ richtig 
 <p class="team">${esc(u.team)}</p>
 <p>hat am ${fmtDate(u.date)} in Chemnitz alle sieben Blätter des dreizehnten Buches gefunden und den Förster Caspar Röder aus dem Roten Turm befreit.</p>
 <p>${u.fall ? `Sein Rat regierte bis zum Jahr ${esc(u.fall.jahr)}, dann wurde er ${u.fall.art === 'gestuerzt' ? 'gestürzt' : 'abgewählt'}.` : `Unter seinem Rat stand es im Jahr 1712 so um die Stadt: Wald <b>${esc(w)}</b>, Wohlstand <b>${esc(r)}</b>, Ansehen <b>${esc(a)}</b>.`} ${u.fall ? 'Sein Ende' : 'Sein Chemnitz'} heißt: <b>${esc(u.ende)}</b>.</p>
-<p class="sig">Georgius Agricola · Hans Carl von Carlowitz</p>
+${u.quiz != null ? `<p class="mut">Im Quiz zur Geschichte richtig beantwortet: ${esc(u.quiz)} von ${esc(u.quizN)}</p>
+` : ''}<p class="sig">Georgius Agricola · Hans Carl von Carlowitz</p>
 <div class="seal" style="font-size:20px">XIII</div>
 </div>`;
     }
